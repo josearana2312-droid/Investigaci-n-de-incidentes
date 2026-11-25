@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sub comité de Trabajos en caliente UNACEM</title>
+<meta name="description" content="Sub comité de Trabajos en caliente: miembros y organigrama.">
+<meta name="theme-color" content="#13283a">
+<link rel="icon" type="image/png" href="img/logo-unacem.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* Portal con barra lateral azul (estilo Gestión de Izaje UNACEM): portada con banner y tarjetas, y una vista por módulo. */
+:root {
+  --red: #ed1c24;
+  --red-ink: #c4141b;
+  --red-soft: #fdeaea;
+  --navy: #13283a;
+  --navy-2: #1d3a52;
+  --bg: #f3f6f8;
+  --surface: #ffffff;
+  --ink: #152333;
+  --line: #dfe5e9;
+  --muted: #6b7785;
+  --shadow: 0 7px 22px rgba(26, 42, 55, .07);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: Inter, Arial, sans-serif; background: var(--bg); color: var(--ink); font-size: 16px; line-height: 1.5; }
+button, input, select, textarea { font: inherit; }
+img { max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+
+/* ---------- Estructura ---------- */
+.app-shell { display: grid; grid-template-columns: 270px minmax(0, 1fr); min-height: 100vh; }
+.sidebar { background: var(--navy); color: #fff; position: sticky; top: 0; height: 100vh; padding: 18px 10px; display: flex; flex-direction: column; z-index: 20; overflow-y: auto; }
+.brand { display: flex; align-items: center; gap: 12px; padding: 0 8px 18px; border-bottom: 1px solid rgba(255,255,255,.14); text-decoration: none; color: #fff; }
+.brand img { width: 55px; height: 55px; object-fit: contain; background: #fff; border-radius: 9px; flex: none; }
+.brand b { display: block; font-size: 22px; line-height: 1.1; }
+.brand small { display: block; color: #bac6cf; margin-top: 3px; font-size: 13.5px; line-height: 1.25; }
+.sidebar nav { display: flex; flex-direction: column; gap: 7px; margin-top: 18px; }
+.nav-item { border: 0; background: transparent; color: #fff; text-align: left; padding: 12px 13px; border-radius: 10px; font-weight: 700; font-size: 15px; line-height: 1.25; display: flex; align-items: center; gap: 11px; cursor: pointer; text-decoration: none; }
+.nav-item:hover { background: rgba(255,255,255,.08); }
+.nav-item.active { background: var(--red); }
+.nav-item svg { width: 22px; height: 22px; flex: none; }
+.nav-item svg.ext-mini { width: 15px; height: 15px; margin-left: auto; opacity: .7; }
+.sidebar-foot { margin-top: auto; padding: 18px 8px 4px; }
+.sidebar-foot img { width: 170px; height: auto; display: block; }
+
+.main { min-width: 0; display: flex; flex-direction: column; }
+.topbar { min-height: 70px; background: #fff; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 22px; position: sticky; top: 0; z-index: 15; }
+.topbar h1 { font-size: 21px; margin: 0; line-height: 1.2; }
+.top-actions { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 15px; }
+.top-actions .date::first-letter { text-transform: uppercase; }
+.icon-btn { border: 1px solid var(--line); background: #fff; border-radius: 9px; width: 42px; height: 42px; display: grid; place-items: center; cursor: pointer; color: var(--ink); flex: none; }
+.icon-btn:hover { border-color: #c9d2d9; }
+
+.view { display: none; padding: 18px; width: 100%; max-width: 1650px; margin: 0 auto; }
+.view.active { display: block; animation: fade .22s ease; }
+@keyframes fade { from { opacity: .4; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .view.active { animation: none; } }
+
+.site-foot { margin-top: auto; padding: 16px 22px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); background: #fff; display: flex; flex-wrap: wrap; gap: 4px 18px; justify-content: space-between; }
+
+/* ---------- Portada ---------- */
+.hero { min-height: 280px; border-radius: 18px; background: #d9d2c8 url("img/banner.jpg") center bottom / cover no-repeat; box-shadow: var(--shadow); border: 1px solid #eee; display: flex; align-items: center; overflow: hidden; }
+.hero-overlay { padding: 36px 44px; max-width: 820px; }
+.hero-kicker { display: inline-block; background: var(--red); color: #fff; padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.hero h2 { font-size: 40px; margin: 18px 0 10px; line-height: 1.08; letter-spacing: -.01em; text-wrap: balance; }
+.hero-quote { font-size: 19px; font-weight: 750; border-left: 4px solid var(--red); padding-left: 13px; line-height: 1.35; margin: 0; max-width: 640px; }
+
+.quick-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+.quick-card { background: #fff; border: 1px solid var(--line); border-radius: 15px; padding: 22px 16px 20px; min-height: 175px; text-align: center; box-shadow: var(--shadow); cursor: pointer; text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center; transition: transform .15s, border-color .15s; }
+.quick-card:hover { transform: translateY(-2px); border-color: #ffc5c8; }
+.quick-card .qi { width: 54px; height: 54px; border-radius: 14px; background: var(--red-soft); color: var(--red); display: grid; place-items: center; margin-bottom: 12px; }
+.quick-card .qi svg { width: 28px; height: 28px; }
+.quick-card b { display: block; font-size: 16px; line-height: 1.3; text-wrap: balance; }
+.quick-card small { display: block; color: var(--muted); line-height: 1.4; margin-top: 8px; font-size: 14px; }
+
+.home-strip { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: stretch; }
+.feature { display: flex; align-items: center; gap: 18px; text-decoration: none; color: inherit; padding: 22px 24px; transition: transform .15s, border-color .15s; }
+.feature:hover { transform: translateY(-2px); border-color: #ffc5c8; }
+.feature .qi { flex: none; width: 60px; height: 60px; border-radius: 14px; background: var(--navy); color: #fff; display: grid; place-items: center; }
+.feature .qi svg { width: 30px; height: 30px; }
+.feature .ftxt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.feature b { font-size: 18px; line-height: 1.25; display: inline-flex; align-items: center; gap: 8px; }
+.feature b .ext-mini { width: 15px; height: 15px; opacity: .6; }
+.feature small { color: var(--muted); font-size: 14.5px; line-height: 1.4; }
+.panel { background: #fff; border: 1px solid var(--line); border-radius: 15px; box-shadow: var(--shadow); padding: 20px; min-width: 0; }
+.panel h3 { margin: 0 0 4px; font-size: 17px; }
+.panel .sub { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+.docline { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; text-decoration: none; color: inherit; background: #fafbfc; }
+.docline + .docline { margin-top: 8px; }
+.docline:hover { border-color: #ffc5c8; }
+.docline .ftype { width: 40px; height: 46px; font-size: 10px; padding-bottom: 6px; }
+.docline div { min-width: 0; }
+.docline b { display: block; font-size: 14.5px; line-height: 1.3; }
+.docline small { color: var(--muted); font-size: 13px; }
+
+/* ---------- Encabezado de cada módulo ---------- */
+.page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin: 4px 0 16px; }
+.page-head .kicker { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--red); }
+.page-head h2 { margin: 2px 0 0; font-size: 28px; line-height: 1.15; text-wrap: balance; }
+.page-head p { margin: 6px 0 0; color: var(--muted); max-width: 70ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { appearance: none; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 10px; padding: 9px 14px; font-weight: 700; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; text-decoration: none; line-height: 1.2; }
+.btn:hover { border-color: #c9d2d9; background: #f8fafb; }
+.btn svg { width: 17px; height: 17px; flex: none; }
+.btn.primary { background: var(--red); border-color: var(--red); color: #fff; }
+.btn.primary:hover { background: var(--red-ink); border-color: var(--red-ink); }
+.btn.navy { background: var(--navy); border-color: var(--navy); color: #fff; }
+.btn.navy:hover { background: var(--navy-2); }
+.btn[disabled] { opacity: .4; pointer-events: none; }
+
+/* ---------- Organigrama ---------- */
+.org-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
+.org-wrap img { display: block; width: 100%; min-width: 760px; height: auto; }
+.hint { display: none; font-size: 13px; color: var(--muted); margin: 10px 2px 0; }
+
+/* ---------- Clasificador ---------- */
+.cls-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 14px; align-items: start; }
+.stage { padding: 26px; }
+.progress { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+.progress .step { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); white-space: nowrap; }
+.bar { flex: 1; height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--red); border-radius: 99px; transition: width .3s ease; }
+.node-tag { display: inline-block; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; padding: 4px 11px; border-radius: 99px; background: var(--red-soft); color: var(--red-ink); margin-bottom: 12px; }
+.question { font-weight: 800; font-size: clamp(22px, 3.2vw, 30px); line-height: 1.18; margin: 0 0 10px; text-wrap: balance; }
+.help { color: var(--muted); margin: 0 0 18px; max-width: 64ch; }
+.callout { display: flex; gap: 12px; align-items: flex-start; border: 1.5px solid var(--red); background: var(--red-soft); border-radius: 10px; padding: 12px 14px; margin: 0 0 18px; }
+.callout svg { flex: none; margin-top: 2px; }
+.callout p { margin: 0; font-size: 15px; }
+.callout b { color: var(--red-ink); }
+.answers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 6px; }
+.btn-ans { appearance: none; border: 0; border-radius: 12px; padding: 20px 12px; font-weight: 800; font-size: 24px; letter-spacing: .04em; cursor: pointer; transition: transform .08s ease, filter .15s ease; }
+.btn-ans:hover { filter: brightness(1.1); }
+.btn-ans:active { transform: scale(.98); }
+.btn-ans.yes { background: var(--red); color: #fff; }
+.btn-ans.no { background: var(--navy); color: #fff; }
+.nav-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.result-head { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin: 0 0 8px; }
+.verdict { border-radius: 12px; padding: 20px 20px 18px; color: #fff; background: var(--navy); border-left: 10px solid var(--red); }
+.verdict.hot { background: var(--red); border-left-color: var(--navy); }
+.verdict .label { font-size: 12px; text-transform: uppercase; letter-spacing: .14em; opacity: .85; font-weight: 700; }
+.verdict .name { font-weight: 800; font-size: clamp(24px, 4.4vw, 34px); line-height: 1.08; margin: 4px 0 0; text-transform: uppercase; text-wrap: balance; }
+.verdict .orig { margin: 10px 0 0; font-size: 15px; }
+.verdict .orig b { text-transform: uppercase; }
+.def { margin: 14px 0 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: #fafbfc; }
+.def h4 { margin: 0 0 4px; font-size: 15.5px; }
+.def p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.def + .def { margin-top: 10px; }
+.note { font-size: 13.5px; color: var(--muted); margin: 12px 0 0; }
+.trail-card h3 { margin: 0 0 2px; font-size: 16px; }
+ol.trail { list-style: none; margin: 0; padding: 0; }
+ol.trail li { position: relative; padding: 0 0 14px 26px; font-size: 14.5px; }
+ol.trail li::before { content: ""; position: absolute; left: 6px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--navy); }
+ol.trail li::after { content: ""; position: absolute; left: 10px; top: 18px; bottom: 0; width: 2px; background: var(--line); }
+ol.trail li:last-child::after { display: none; }
+ol.trail li.current::before { background: var(--red); box-shadow: 0 0 0 4px var(--red-soft); }
+.chip { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .06em; padding: 1px 8px; border-radius: 99px; margin-left: 4px; vertical-align: 1px; color: #fff; }
+.chip.y { background: var(--red); }
+.chip.n { background: var(--navy); }
+ol.trail .r { display: block; font-weight: 700; color: var(--red-ink); text-transform: uppercase; font-size: 13px; letter-spacing: .04em; }
+.refs { display: grid; gap: 12px; margin-top: 14px; }
+details.panel { padding: 0; }
+details summary { cursor: pointer; padding: 16px 20px; font-weight: 800; font-size: 16px; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+details summary::-webkit-details-marker { display: none; }
+details summary::after { content: "+"; font-size: 22px; color: var(--red); line-height: 1; }
+details[open] summary::after { content: "–"; }
+details .inner { padding: 0 20px 20px; }
+.flow-img { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.flow-img img { display: block; width: 100%; min-width: 640px; height: auto; }
+.gloss { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.gloss div { border-top: 3px solid var(--red); padding: 10px 2px 0; }
+.gloss h4 { margin: 0 0 4px; font-size: 15px; }
+.gloss p { margin: 0; font-size: 14px; color: var(--muted); }
+.src { font-size: 12.5px; color: var(--muted); margin: 12px 0 0; }
+
+/* ---------- Visor PDF ---------- */
+.pdf-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-bottom: 1px solid var(--line); background: #fafbfc; border-radius: 15px 15px 0 0; }
+.pdf-toolbar .meta { font-size: 14px; color: var(--muted); font-weight: 600; }
+.zoom { display: inline-flex; align-items: center; gap: 6px; }
+.zoom output { min-width: 52px; text-align: center; font-weight: 700; font-size: 14px; }
+.pdf-panel { padding: 0; overflow: hidden; }
+.pdf-pages { height: calc(100vh - 250px); min-height: 520px; overflow: auto; background: #e9edf0; padding: 16px; }
+.pdf-page { margin: 0 auto 14px; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.12); position: relative; }
+.pdf-page canvas { display: block; width: 100%; height: 100%; }
+.pdf-page .pn { position: absolute; right: 8px; bottom: 6px; font-size: 11px; color: #8a96a3; }
+.pdf-msg { padding: 40px 16px; text-align: center; color: var(--muted); }
+.pdf-pages iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+
+/* ---------- Anexos ---------- */
+.annex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.annex { display: flex; flex-direction: column; gap: 10px; }
+.annex-top { display: flex; align-items: flex-start; gap: 12px; }
+.ftype { flex: none; width: 52px; height: 60px; border-radius: 8px; color: #fff; font-weight: 800; font-size: 12px; letter-spacing: .04em; display: grid; place-items: end center; padding-bottom: 9px; position: relative; }
+.ftype::before { content: ""; position: absolute; top: 0; right: 0; border-style: solid; border-width: 0 14px 14px 0; border-color: transparent var(--bg) rgba(0,0,0,.25) transparent; }
+.ftype.ppt { background: #c4501f; }
+.ftype.xls { background: #1d7a46; }
+.ftype.doc { background: #2b5797; }
+.ftype.pdf { background: #b3141a; }
+.tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .06em; padding: 3px 9px; border-radius: 99px; background: #e7edf3; color: var(--navy); text-transform: uppercase; }
+.annex h3 { margin: 4px 0 2px; font-size: 16.5px; line-height: 1.3; }
+.annex .code { font-size: 13px; color: var(--muted); font-weight: 600; }
+.annex .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); }
+.annex .row small { color: var(--muted); font-size: 13px; }
+
+/* ---------- Lecciones aprendidas ---------- */
+.lesson-viewer { margin-bottom: 18px; scroll-margin-top: 90px; }
+.lesson-viewer[hidden] { display: none; }
+.lesson-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.lesson-head h3 { margin: 0; font-size: 18px; }
+.lesson-head .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.annex.on { outline: 2px solid var(--red); outline-offset: -2px; }
+.annex .row .btns { display: flex; gap: 8px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1200px) {
+  .quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-strip { grid-template-columns: 1fr; }
+}
+@media (max-width: 1100px) {
+  .app-shell { grid-template-columns: 88px minmax(0, 1fr); }
+  .brand { justify-content: center; padding: 0 0 16px; }
+  .brand .brand-txt, .nav-item span { display: none; }
+  .nav-item svg.ext-mini { display: none; }
+  .nav-item { justify-content: center; padding: 13px 0; }
+  .sidebar-foot img { width: 66px; margin: 0 auto; }
+  .cls-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .app-shell { display: block; }
+  .sidebar { position: relative; height: auto; padding: 12px 12px 14px; overflow: visible; }
+  .brand { justify-content: flex-start; padding: 0 4px 12px; }
+  .brand .brand-txt { display: block; }
+  .brand img { width: 46px; height: 46px; }
+  .brand b { font-size: 20px; }
+  .sidebar nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+  .nav-item { justify-content: flex-start; padding: 11px 11px; font-size: 13.5px; background: rgba(255,255,255,.06); }
+  .nav-item span { display: block; }
+  .nav-item svg.ext-mini { display: block; }
+  .nav-item.home { grid-column: 1 / -1; }
+  .sidebar-foot { display: none; }
+  .topbar { position: relative; padding: 14px 16px; align-items: flex-start; }
+  .topbar h1 { font-size: 18px; }
+  .top-actions { font-size: 13px; text-align: right; }
+  .top-actions .icon-btn { display: none; }
+  .view { padding: 14px 16px; }
+  .hero { min-height: 330px; background-position: center bottom; background-size: auto 100%; }
+  .hero-overlay { padding: 26px 20px; }
+  .hero h2 { font-size: 30px; }
+  .hero-quote { font-size: 17px; }
+  .quick-grid { gap: 10px; }
+  .quick-card { min-height: 160px; padding: 16px 10px; }
+  .quick-card b { font-size: 14px; }
+  .quick-card small { font-size: 12.5px; }
+  .quick-card .qi { width: 46px; height: 46px; }
+    .page-head h2 { font-size: 23px; }
+  .hint { display: block; }
+  .stage { padding: 18px; }
+  .pdf-pages { height: auto; min-height: 0; max-height: none; overflow: visible; padding: 10px; }
+  .pdf-toolbar { border-radius: 15px 15px 0 0; }
+  .annex-grid { grid-template-columns: 1fr; }
+  .site-foot { padding: 14px 16px; }
+}
+</style>
+<style>
+.quick-grid.one { grid-template-columns: minmax(0, 360px); }
+@media (max-width: 700px) { .quick-grid.one { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-team" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="2.5" width="7" height="5" rx="1.2"/><rect x="2" y="16.5" width="6" height="5" rx="1.2"/><rect x="9" y="16.5" width="6" height="5" rx="1.2"/><rect x="16" y="16.5" width="6" height="5" rx="1.2"/><path d="M12 7.5v5M5 16.5v-4h14v4M12 12.5v4"/></g></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 17 7l-5 4.5L7 7z"/><path d="M12 11.5V14M6 14h12M6 14v3M18 14v3"/><rect x="2.5" y="17" width="7" height="4.5" rx="1"/><rect x="14.5" y="17" width="7" height="4.5" rx="1"/></g></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H6.5a1.5 1.5 0 0 0-1.5 1.5v16a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 20V7.5z"/><path d="M14 2.5v5h5M8.5 12.5h7M8.5 16h7M8.5 9h2.5"/></g></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><path d="M12 10.5v6M9.5 14l2.5 2.5 2.5-2.5"/></g></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v12M7 10.5l5 5 5-5M4 20.5h16"/></g></symbol>
+    <symbol id="i-coach" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z"/><path d="M8.5 8.5h7M8.5 12h4.5"/></g></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21.5h4"/><path d="M12 2.5a6.5 6.5 0 0 0-3.8 11.8c.5.4.8 1 .8 1.7v.5h6V16c0-.7.3-1.3.8-1.7A6.5 6.5 0 0 0 12 2.5z"/></g></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/></g></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.5h6.5V10M20.5 3.5 11 13M18 14v5.5a1 1 0 0 1-1 1H4.5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1H10"/></g></symbol>
+  </defs>
+</svg>
+
+<div class="app-shell">
+  <aside class="sidebar" aria-label="Menú principal">
+    <a class="brand" href="#inicio">
+      <img src="img/logo-unacem.png" alt="UNACEM">
+      <span class="brand-txt"><b>UNACEM</b><small>Sub comité de Trabajos en caliente</small></span>
+    </a>
+    <nav>
+      <a class="nav-item home" href="#inicio" data-view="inicio" title="Inicio"><svg><use href="#i-home"/></svg><span>Inicio</span></a>
+      <a class="nav-item home" href="#comite" data-view="comite" title="Miembros del sub comité de Trabajos en caliente"><svg><use href="#i-team"/></svg><span>Miembros del sub comité de Trabajos en caliente</span></a>
+    </nav>
+    <div class="sidebar-foot"><img src="img/vida-primero.png" alt="Vida Primero"></div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <h1>Sub comité de Trabajos en caliente UNACEM</h1>
+      <div class="top-actions">
+        <span class="date" id="today"></span>
+        <a class="icon-btn" href="index.html" title="Volver a Sub-comités" aria-label="Volver a Sub-comités"><svg width="19" height="19"><use href="#i-grid"/></svg></a>
+        <a class="icon-btn" href="#inicio" title="Ir a inicio" aria-label="Ir a inicio"><svg width="19" height="19"><use href="#i-home"/></svg></a>
+      </div>
+    </header>
+
+    <section class="view" id="view-inicio" aria-labelledby="t-inicio">
+      <div class="hero">
+        <div class="hero-overlay">
+          <span class="hero-kicker">UNACEM | Trabajos en caliente</span>
+          <h2 id="t-inicio">Sub comité de Trabajos en caliente UNACEM</h2>
+          <p class="hero-quote">“Cada acción cuenta. Yo me cuido, yo te cuido, juntos nos cuidamos.”</p>
+        </div>
+      </div>
+      <div class="quick-grid one">
+        <a class="quick-card" href="#comite">
+          <span class="qi"><svg><use href="#i-team"/></svg></span>
+          <b>Miembros del sub comité de Trabajos en caliente</b>
+          <small>Organigrama de participantes requeridos.</small>
+        </a>
+      </div>
+    </section>
+
+    <section class="view" id="view-comite" aria-labelledby="t-comite">
+      <div class="page-head">
+        <div>
+          <div class="kicker">Equipo de trabajo</div>
+          <h2 id="t-comite">Miembros del sub comité de Trabajos en caliente</h2>
+          <p>Participantes requeridos y sus roles.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="img/organigrama-trabajos-en-caliente.png" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg>Ver en tamaño completo</a>
+          <a class="btn navy" href="img/organigrama-trabajos-en-caliente.png" download="Organigrama_Sub_Comite_Trabajos_En_Caliente.png"><svg><use href="#i-down"/></svg>Descargar</a>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="org-wrap"><img src="img/organigrama-trabajos-en-caliente.png" alt="Organigrama del sub comité de Trabajos en caliente. Sponsor: Edgar Isla (DMPA). Líderes: Martín Calero (DMMA) y Henry Dionisio (DMMC). Facilitador: José Arana (SHIA). Miembros: Gabriel Cueto (DMOP), José Moreno (DMMA) y Francisco Ríos (DMEGC)." loading="lazy"></div>
+        <p class="hint">Desliza hacia los lados para ver el organigrama completo, o ábrelo en tamaño completo.</p>
+      </div>
+    </section>
+
+    <footer class="site-foot">
+      <span>UNACEM · Sub-comités de Seguridad y Salud en el Trabajo</span>
+      <span><a href="index.html">Volver a Sub-comités</a></span>
+    </footer>
+  </div>
+</div>
+
+<script>
+(function () {
+  try { document.getElementById("today").textContent = new Date().toLocaleDateString("es-PE", { weekday: "long", day: "numeric", month: "long", year: "numeric" }); } catch (e) {}
+  var VIEWS = ["inicio", "comite"];
+  var TITLES = { inicio: "Sub comité de Trabajos en caliente UNACEM", comite: "Miembros del sub comité de Trabajos en caliente · UNACEM" };
+  function show() {
+    var id = (location.hash || "#inicio").slice(1);
+    if (VIEWS.indexOf(id) < 0) id = "inicio";
+    VIEWS.forEach(function (v) { document.getElementById("view-" + v).classList.toggle("active", v === id); });
+    document.querySelectorAll(".nav-item").forEach(function (a) {
+      var on = a.getAttribute("data-view") === id;
+      a.classList.toggle("active", on);
+      if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    document.title = TITLES[id];
+    if (window.matchMedia("(max-width: 700px)").matches && location.hash) document.querySelector(".main").scrollIntoView({ block: "start" });
+    else window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", show);
+  show();
+})();
+</script>
+</body>
+</html>

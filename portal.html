@@ -80,7 +80,15 @@ a { color: inherit; }
 .quick-card b { display: block; font-size: 16px; line-height: 1.3; text-wrap: balance; }
 .quick-card small { display: block; color: var(--muted); line-height: 1.4; margin-top: 8px; font-size: 14px; }
 
-.home-strip { margin-top: 16px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; align-items: start; }
+.home-strip { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: stretch; }
+.feature { display: flex; align-items: center; gap: 18px; text-decoration: none; color: inherit; padding: 22px 24px; transition: transform .15s, border-color .15s; }
+.feature:hover { transform: translateY(-2px); border-color: #ffc5c8; }
+.feature .qi { flex: none; width: 60px; height: 60px; border-radius: 14px; background: var(--navy); color: #fff; display: grid; place-items: center; }
+.feature .qi svg { width: 30px; height: 30px; }
+.feature .ftxt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.feature b { font-size: 18px; line-height: 1.25; display: inline-flex; align-items: center; gap: 8px; }
+.feature b .ext-mini { width: 15px; height: 15px; opacity: .6; }
+.feature small { color: var(--muted); font-size: 14.5px; line-height: 1.4; }
 .panel { background: #fff; border: 1px solid var(--line); border-radius: 15px; box-shadow: var(--shadow); padding: 20px; min-width: 0; }
 .panel h3 { margin: 0 0 4px; font-size: 17px; }
 .panel .sub { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
@@ -200,6 +208,15 @@ details .inner { padding: 0 20px 20px; }
 .annex .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); }
 .annex .row small { color: var(--muted); font-size: 13px; }
 
+/* ---------- Lecciones aprendidas ---------- */
+.lesson-viewer { margin-bottom: 18px; scroll-margin-top: 90px; }
+.lesson-viewer[hidden] { display: none; }
+.lesson-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.lesson-head h3 { margin: 0; font-size: 18px; }
+.lesson-head .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.annex.on { outline: 2px solid var(--red); outline-offset: -2px; }
+.annex .row .btns { display: flex; gap: 8px; }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1200px) {
   .quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -261,6 +278,8 @@ details .inner { padding: 0 20px 20px; }
     <symbol id="i-folder" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><path d="M12 10.5v6M9.5 14l2.5 2.5 2.5-2.5"/></g></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v12M7 10.5l5 5 5-5M4 20.5h16"/></g></symbol>
     <symbol id="i-coach" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z"/><path d="M8.5 8.5h7M8.5 12h4.5"/></g></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21.5h4"/><path d="M12 2.5a6.5 6.5 0 0 0-3.8 11.8c.5.4.8 1 .8 1.7v.5h6V16c0-.7.3-1.3.8-1.7A6.5 6.5 0 0 0 12 2.5z"/></g></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
     <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/></g></symbol>
     <symbol id="i-ext" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.5h6.5V10M20.5 3.5 11 13M18 14v5.5a1 1 0 0 1-1 1H4.5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1H10"/></g></symbol>
   </defs>
@@ -279,6 +298,7 @@ details .inner { padding: 0 20px 20px; }
       <a class="nav-item" href="#procedimiento" data-view="procedimiento" title="Procedimiento de investigación de accidentes e incidentes"><svg><use href="#i-doc"/></svg><span>Procedimiento de investigación de accidentes e incidentes</span></a>
       <a class="nav-item" href="#anexos" data-view="anexos" title="Anexos"><svg><use href="#i-folder"/></svg><span>Anexos</span></a>
       <a class="nav-item" href="https://notebooklm.link.google/TYMOGH8lSJvG" target="_blank" rel="noopener" title="ACR COACH (se abre en una pestaña nueva)"><svg><use href="#i-coach"/></svg><span>ACR COACH</span><svg class="ext-mini"><use href="#i-ext"/></svg></a>
+      <a class="nav-item" href="#lecciones" data-view="lecciones" title="Lecciones aprendidas"><svg><use href="#i-bulb"/></svg><span>Lecciones aprendidas</span></a>
     </nav>
     <div class="sidebar-foot"><img src="img/vida-primero.png" alt="Vida Primero"></div>
   </aside>
@@ -327,19 +347,14 @@ details .inner { padding: 0 20px 20px; }
       </div>
 
       <div class="home-strip">
-        <div class="panel">
-          <h3>Formatos para descargar</h3>
-          <p class="sub">Anexos del procedimiento SGSST-P-001.</p>
-          <div id="home-annex"></div>
-        </div>
-        <div class="panel">
-          <h3>Documento de referencia</h3>
-          <p class="sub">Procedimiento vigente cargado en el portal.</p>
-          <a class="docline" href="#procedimiento">
-            <span class="ftype pdf" aria-hidden="true">PDF</span>
-            <div><b>SGSST-P-001 Investigación y análisis de incidentes</b><small>17 páginas · Ver en línea</small></div>
-          </a>
-        </div>
+        <a class="panel feature" href="https://notebooklm.link.google/TYMOGH8lSJvG" target="_blank" rel="noopener">
+          <span class="qi"><svg><use href="#i-coach"/></svg></span>
+          <span class="ftxt"><b>ACR COACH <svg class="ext-mini"><use href="#i-ext"/></svg></b><small>Agente IA para resolución de consultas.</small></span>
+        </a>
+        <a class="panel feature" href="#lecciones">
+          <span class="qi"><svg><use href="#i-bulb"/></svg></span>
+          <span class="ftxt"><b>Lecciones aprendidas</b><small>Consulta las lecciones aprendidas de los eventos incapacitantes.</small></span>
+        </a>
       </div>
     </section>
 
@@ -417,7 +432,7 @@ details .inner { padding: 0 20px 20px; }
       <div class="panel pdf-panel">
         <div class="pdf-toolbar">
           <span class="meta" id="pdf-meta">Cargando documento…</span>
-          <span class="zoom">
+          <span class="zoom" id="zoom-box">
             <button class="btn" id="zoom-out" type="button" aria-label="Reducir">−</button>
             <output id="zoom-val">100%</output>
             <button class="btn" id="zoom-in" type="button" aria-label="Ampliar">+</button>
@@ -439,6 +454,39 @@ details .inner { padding: 0 20px 20px; }
       <div class="annex-grid" id="annex-grid"></div>
     </section>
 
+    <!-- ================= LECCIONES APRENDIDAS ================= -->
+    <section class="view" id="view-lecciones" aria-labelledby="t-lec">
+      <div class="page-head">
+        <div>
+          <div class="kicker">Sub comité de investigación</div>
+          <h2 id="t-lec">Lecciones aprendidas</h2>
+          <p>Lecciones aprendidas 2026. Pulsa <b>Ver</b> para abrirlas aquí mismo o descárgalas en PDF.</p>
+        </div>
+      </div>
+      <div class="lesson-viewer" id="lesson-viewer" hidden>
+        <div class="lesson-head">
+          <h3 id="lesson-title"></h3>
+          <div class="actions">
+            <a class="btn" id="lesson-open" href="#" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg>Abrir en otra pestaña</a>
+            <a class="btn primary" id="lesson-down" href="#" download><svg><use href="#i-down"/></svg>Descargar PDF</a>
+            <button class="btn" id="lesson-close" type="button">Cerrar</button>
+          </div>
+        </div>
+        <div class="panel pdf-panel">
+          <div class="pdf-toolbar">
+            <span class="meta" id="lesson-meta">Cargando documento…</span>
+            <span class="zoom" id="lesson-zoom">
+              <button class="btn" id="lesson-zoom-out" type="button" aria-label="Reducir">−</button>
+              <output id="lesson-zoom-val">100%</output>
+              <button class="btn" id="lesson-zoom-in" type="button" aria-label="Ampliar">+</button>
+            </span>
+          </div>
+          <div class="pdf-pages" id="lesson-pages"><div class="pdf-msg">Cargando documento…</div></div>
+        </div>
+      </div>
+      <div class="annex-grid" id="lesson-grid"></div>
+    </section>
+
     <footer class="site-foot">
       <span>Herramienta de apoyo. La clasificación final la valida el área de SST.</span>
       <span>Referencia: SGSST-P-001 Investigación y análisis de incidentes</span>
@@ -455,13 +503,14 @@ details .inner { padding: 0 20px 20px; }
 })();
 
 /* ---------- Navegación por secciones (#hash) ---------- */
-var VIEWS = ["inicio", "comite", "clasificador", "procedimiento", "anexos"];
+var VIEWS = ["inicio", "comite", "clasificador", "procedimiento", "anexos", "lecciones"];
 var TITLES = {
   inicio: "Gestión de accidentes e incidentes UNACEM",
   comite: "Miembros del sub comité de investigación · UNACEM",
   clasificador: "Clasificador de eventos · UNACEM",
   procedimiento: "Procedimiento SGSST-P-001 · UNACEM",
-  anexos: "Anexos · UNACEM"
+  anexos: "Anexos · UNACEM",
+  lecciones: "Lecciones aprendidas · UNACEM"
 };
 function showView() {
   var id = (location.hash || "#inicio").slice(1);
@@ -476,6 +525,7 @@ function showView() {
   });
   document.title = TITLES[id];
   if (id === "procedimiento") PDFV.open();
+  if (id === "lecciones") LEC.refresh();
   var main = document.querySelector(".main");
   if (window.matchMedia("(max-width: 700px)").matches && location.hash) main.scrollIntoView({ block: "start" });
   else window.scrollTo(0, 0);
@@ -493,11 +543,6 @@ window.addEventListener("hashchange", showView);
     { code: "DSHIU-F-025", anexo: "Anexo E", title: "Formato de declaración de accidente / incidente", file: "DSHIU-F-025_FormatoDeclaracionDeAccidente-Incidente_AnexoE.docx", type: "doc", ext: "DOCX", kb: 34 }
   ];
   var APP = { ppt: "PowerPoint", xls: "Excel", doc: "Word" };
-  document.getElementById("home-annex").innerHTML = FILES.map(function (f) {
-    return '<a class="docline" href="' + A + f.file + '" download>' +
-      '<span class="ftype ' + f.type + '" aria-hidden="true">' + f.ext + '</span>' +
-      '<div><b>' + f.code + ' · ' + f.title + '</b><small>' + f.anexo + ' · ' + APP[f.type] + ' · ' + f.kb + ' KB · Descargar</small></div></a>';
-  }).join("");
   document.getElementById("annex-grid").innerHTML = FILES.map(function (f) {
     return '<article class="panel annex">' +
       '<div class="annex-top"><span class="ftype ' + f.type + '" aria-hidden="true">' + f.ext + '</span>' +
@@ -509,18 +554,20 @@ window.addEventListener("hashchange", showView);
 })();
 
 /* ---------- Visor del PDF (PDF.js, con respaldo en iframe) ---------- */
-var PDFV = (function () {
-  var URL_PDF = "documentos/SGSST-P-001_InvestigacionYAnalisisDeIncidentes.pdf";
+function makePdfViewer(o) {
+  var URL_PDF = o.url;
   var LIB = "vendor/pdfjs/"; /* PDF.js 3.11.174 (Mozilla, Apache-2.0) */
-  var box = document.getElementById("pdf-pages");
-  var meta = document.getElementById("pdf-meta");
-  var zoomVal = document.getElementById("zoom-val");
+  var box = document.getElementById(o.pages);
+  var meta = document.getElementById(o.meta);
+  var zoomVal = document.getElementById(o.zoomVal);
+  var zoomBox = document.getElementById(o.zoomBox);
+  var gen = 0;
   var started = false, doc = null, zoom = 1, ratio = 1.414, pages = [], io = null, lastW = 0;
 
   function fallback() {
     meta.textContent = "Vista del navegador";
-    box.innerHTML = '<iframe src="' + URL_PDF + '#view=FitH" title="Procedimiento SGSST-P-001"></iframe>';
-    document.querySelector(".zoom").style.display = "none";
+    box.innerHTML = '<iframe src="' + URL_PDF + '#view=FitH" title="' + o.title + '"></iframe>';
+    zoomBox.style.display = "none";
     if (window.matchMedia("(max-width: 700px)").matches) box.style.height = "75vh";
   }
 
@@ -572,12 +619,16 @@ var PDFV = (function () {
   }
 
   function build() {
+    var my = ++gen;
     window.pdfjsLib.GlobalWorkerOptions.workerSrc = LIB + "pdf.worker.min.js";
     window.pdfjsLib.getDocument(URL_PDF).promise.then(function (d) {
+      if (my !== gen) { d.destroy(); throw "old"; }
       doc = d;
-      meta.textContent = d.numPages + " páginas";
+      meta.textContent = d.numPages === 1 ? "1 página" : d.numPages + " páginas";
       return d.getPage(1);
     }).then(function (p1) {
+      if (my !== gen) throw "old";
+
       var v = p1.getViewport({ scale: 1 });
       ratio = v.height / v.width;
       box.innerHTML = "";
@@ -599,11 +650,11 @@ var PDFV = (function () {
       }, { root: mobile ? null : box, rootMargin: "600px 0px" });
       layout();
       pages.forEach(function (p) { io.observe(p.el); });
-    }).catch(fallback);
+    }).catch(function (e) { if (e !== "old" && my === gen) fallback(); });
   }
 
-  document.getElementById("zoom-in").onclick = function () { if (!doc) return; zoom = Math.min(3, Math.round((zoom + 0.25) * 100) / 100); layout(); };
-  document.getElementById("zoom-out").onclick = function () { if (!doc) return; zoom = Math.max(0.5, Math.round((zoom - 0.25) * 100) / 100); layout(); };
+  document.getElementById(o.zoomIn).onclick = function () { if (!doc) return; zoom = Math.min(3, Math.round((zoom + 0.25) * 100) / 100); layout(); };
+  document.getElementById(o.zoomOut).onclick = function () { if (!doc) return; zoom = Math.max(0.5, Math.round((zoom - 0.25) * 100) / 100); layout(); };
   var rt;
   window.addEventListener("resize", function () {
     clearTimeout(rt);
@@ -615,9 +666,81 @@ var PDFV = (function () {
       if (started) { if (doc && Math.abs(box.clientWidth - lastW) > 4) layout(); return; }
       started = true;
       loadLib(build);
-    }
+    },
+    load: function (url, title) {
+      gen++;
+      if (io) { io.disconnect(); io = null; }
+      if (doc) { try { doc.destroy(); } catch (e) {} doc = null; }
+      URL_PDF = url; o.title = title || o.title;
+      pages = []; zoom = 1; zoomVal.textContent = "100%";
+      zoomBox.style.display = ""; box.style.height = "";
+      meta.textContent = "Cargando documento…";
+      box.innerHTML = '<div class="pdf-msg">Cargando documento…</div>';
+      box.scrollTop = 0;
+      started = true;
+      loadLib(build);
+    },
+    refresh: function () { if (doc && Math.abs(box.clientWidth - lastW) > 4) layout(); }
   };
+}
+
+var PDFV = makePdfViewer({
+  url: "documentos/SGSST-P-001_InvestigacionYAnalisisDeIncidentes.pdf", title: "Procedimiento SGSST-P-001",
+  pages: "pdf-pages", meta: "pdf-meta", zoomVal: "zoom-val", zoomBox: "zoom-box", zoomIn: "zoom-in", zoomOut: "zoom-out"
+});
+
+/* ---------- Lecciones aprendidas (mismo visor PDF.js) ---------- */
+var LEC = (function () {
+  var D = "documentos/lecciones/";
+  /* Datos tomados del nombre de cada archivo: fecha, código y empresa */
+  var FILES = [
+    { date: "21/01/2026", code: "AC-2026-162", org: "INARCO", file: "2026.01.21 AC-2026-162 - INARCO.pdf", kb: 599 },
+    { date: "27/02/2026", code: "AC-2026-209", org: "INARCO", file: "2026.02.27 AC-2026-209 - INARCO.pdf", kb: 601 },
+    { date: "13/03/2026", code: "AC-2026-223", org: "BBTI SAC", file: "2026.03.13 AC-2026-223 - BBTI SAC.pdf", kb: 2121 },
+    { date: "23/03/2026", code: "AC-2026-241", org: "VIGIANDINA", file: "2026.03.23 AC-2026-241 - VIGIANDINA.pdf", kb: 2178 },
+    { date: "09/06/2026", code: "AC-2026.342", org: "UNACEM", file: "2026.06.09 AC-2026.342 UNACEM.pdf", kb: 555 },
+    { date: "10/08/2026", code: "AC-2026-432", org: "UNACEM", file: "2026.08.10 AC-2026-432 - UNACEM.pdf", kb: 682 },
+    { date: "17/08/2026", code: "AC-2026-461", org: "UNACEM", file: "2026.08.17 AC-2026-461 - UNACEM.pdf", kb: 749 },
+    { date: "29/10/2026", code: "AC-2026-648", org: "LA Manpower", file: "2026.10.29 AC-2026-648 LA Manpower.pdf", kb: 709 }
+  ];
+  var wrap = document.getElementById("lesson-viewer");
+  var grid = document.getElementById("lesson-grid");
+  var V = makePdfViewer({
+    url: "", title: "Lección aprendida",
+    pages: "lesson-pages", meta: "lesson-meta", zoomVal: "lesson-zoom-val", zoomBox: "lesson-zoom", zoomIn: "lesson-zoom-in", zoomOut: "lesson-zoom-out"
+  });
+  function href(f) { return D + encodeURIComponent(f.file); }
+  grid.innerHTML = FILES.map(function (f, i) {
+    return '<article class="panel annex" data-i="' + i + '">' +
+      '<div class="annex-top"><span class="ftype pdf" aria-hidden="true">PDF</span>' +
+      '<div><span class="tag">' + f.date + '</span><h3>' + f.code + '</h3><div class="code">' + f.org + '</div></div></div>' +
+      '<div class="row"><small>PDF · ' + f.kb + ' KB</small><span class="btns">' +
+      '<button class="btn navy" type="button" data-ver="' + i + '"><svg><use href="#i-eye"/></svg>Ver</button>' +
+      '<a class="btn primary" href="' + href(f) + '" download><svg><use href="#i-down"/></svg>Descargar</a></span></div>' +
+      '</article>';
+  }).join("");
+  function open(i) {
+    var f = FILES[i];
+    wrap.hidden = false;
+    document.getElementById("lesson-title").textContent = "Lección aprendida " + f.code + " · " + f.org + " · " + f.date;
+    document.getElementById("lesson-open").href = href(f);
+    var d = document.getElementById("lesson-down"); d.href = href(f); d.setAttribute("download", f.file);
+    grid.querySelectorAll(".annex").forEach(function (a) { a.classList.toggle("on", +a.getAttribute("data-i") === i); });
+    V.load(href(f), "Lección aprendida " + f.code);
+    wrap.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  grid.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-ver]");
+    if (b) open(+b.getAttribute("data-ver"));
+  });
+  document.getElementById("lesson-close").onclick = function () {
+    wrap.hidden = true;
+    grid.querySelectorAll(".annex").forEach(function (a) { a.classList.remove("on"); });
+  };
+  return { refresh: function () { if (!wrap.hidden) V.refresh(); } };
 })();
+
+
 
 /* ---------- Clasificador de eventos (misma lógica del asistente original) ---------- */
 (function () {
