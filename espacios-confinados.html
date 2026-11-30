@@ -689,10 +689,10 @@ if (location.hash === "#emergencia") window.EMGV.open();
 
   var Q = {
     lista: { tag: "Paso 1 · Anexo B", q: "¿El lugar figura en el cuadro de espacios confinados presentes en UNACEM?", help: "Selecciona el espacio del Anexo B. Si no aparece en la lista, elige «No figura en el cuadro»." },
-    acceso: { tag: "Paso 2 · Definición 4.11", q: "¿Es un lugar de área limitada o con accesos o salidas restringidas?", help: "Configuración física en la que es necesario usar las manos o contorsionar el cuerpo para ingresar o salir del espacio.", yes: "ocupacion", no: "R_NO" },
+    acceso: { tag: "Paso 2 · Definición 4.11", q: "¿Es un lugar de área limitada o con accesos o salidas restringidas?", help: "Configuración física en la que es necesario usar las manos o contorsionar el cuerpo para ingresar o salir del espacio. Si respondes NO, el clasificador continúa: tolvas, silos o chutes pueden ser espacios confinados por riesgo de sumersión o atrapamiento.", yes: "ocupacion", no: "ocupacion" },
     ocupacion: { tag: "Paso 3 · Definición 4.11", q: "¿El lugar está concebido o diseñado para una ocupación continua o regular de personas?", help: "Un espacio confinado no está concebido ni diseñado para que una o más personas lo ocupen de forma continua o regular.", yes: "R_NO", no: "atmosfera" },
     atmosfera: { tag: "Paso 4 · Definición 4.11", q: "¿Puede existir una atmósfera peligrosa en su interior?", help: "Gases tóxicos, gases inflamables, deficiencia de oxígeno (menos de 19.5%) o enriquecimiento de oxígeno (más de 23.5%).", yes: "R_EC", no: "atrapa" },
-    atrapa: { tag: "Paso 5 · Definición 4.11", q: "¿Puede contener material que sumerja al trabajador o tiene paredes o rampas con pendiente que lleven a lugares más pequeños?", help: "Por ejemplo chutes o tolvas, en los que se pueden generar atrapamientos o asfixias.", yes: "R_EC", no: "evaluacion" },
+    atrapa: { tag: "Paso 5 · Definición 4.11", q: "¿Puede contener material que sumerja al trabajador o tiene paredes o rampas con pendiente que lleven a lugares más pequeños?", help: "Por ejemplo chutes o tolvas, en los que se pueden generar atrapamientos o asfixias.", yes: "R_EC", no: "AFTER_ATRAPA" },
     evaluacion: { tag: "Paso 6 · Definición 4.1", q: "¿La evaluación correspondiente determinó que el lugar no necesita permiso de ingreso?", help: "El lugar cumple la configuración de un espacio confinado (pasos 2 y 3). Responde SÍ solo si personal competente lo evaluó y concluyó que basta con implementar controles señalizados al ingreso.", yes: "R_ACR", no: "R_EC" }
   };
   var ORDER = ["lista", "acceso", "ocupacion", "atmosfera", "atrapa", "evaluacion"];
@@ -769,7 +769,16 @@ if (location.hash === "#emergencia") window.EMGV.open();
       return render("R_EC");
     }
     if (act === "notlisted") { path.push({ k: "lista", a: "no", label: "NO FIGURA" }); return render("acceso"); }
-    if (ans) { path.push({ k: k, a: ans, label: ans === "yes" ? "SÍ" : "NO" }); return render(Q[k][ans]); }
+    if (ans) {
+      path.push({ k: k, a: ans, label: ans === "yes" ? "SÍ" : "NO" });
+      var next = Q[k][ans];
+      if (next === "AFTER_ATRAPA") {
+        /* Sin peligros: solo puede ser área con acceso restringido (4.1) si su configuración cumple la de un espacio confinado (acceso restringido). */
+        var acc = path.filter(function (p) { return p.k === "acceso"; })[0];
+        next = acc && acc.a === "yes" ? "evaluacion" : "R_NO";
+      }
+      return render(next);
+    }
   });
   render("lista");
 })();
