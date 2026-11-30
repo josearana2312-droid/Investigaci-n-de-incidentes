@@ -312,7 +312,7 @@ ul.reqs li { margin: 4px 0; }
       <a class="nav-item home" href="#inicio" data-view="inicio" title="Inicio"><svg><use href="#i-home"/></svg><span>Inicio</span></a>
       <a class="nav-item home" href="#comite" data-view="comite" title="Miembros del sub comité de Espacios confinados"><svg><use href="#i-team"/></svg><span>Miembros del sub comité de Espacios confinados</span></a>
       <a class="nav-item" href="#clasificador" data-view="clasificador" title="Clasificador de espacios confinados"><svg><use href="#i-check"/></svg><span>Clasificador de espacios confinados</span></a>
-      <a class="nav-item" href="#espacios" data-view="espacios" title="Espacios confinados"><svg><use href="#i-table"/></svg><span>Espacios confinados</span></a>
+      <a class="nav-item" href="#espacios" data-view="espacios" title="Listado de espacios confinados"><svg><use href="#i-table"/></svg><span>Listado de espacios confinados</span></a>
       <a class="nav-item" href="#estandar" data-view="estandar" title="Estándar de espacios confinados"><svg><use href="#i-doc"/></svg><span>Estándar de espacios confinados</span></a>
     </nav>
     <div class="sidebar-foot"><img src="img/vida-primero.png" alt="Vida Primero"></div>
@@ -349,7 +349,7 @@ ul.reqs li { margin: 4px 0; }
         </a>
         <a class="quick-card" href="#espacios">
           <span class="qi"><svg><use href="#i-table"/></svg></span>
-          <b>Espacios confinados</b>
+          <b>Listado de espacios confinados</b>
           <small>Cuadro de espacios confinados presentes en UNACEM (Anexo B).</small>
         </a>
         <a class="quick-card" href="#estandar">
@@ -430,7 +430,7 @@ ul.reqs li { margin: 4px 0; }
       <div class="page-head">
         <div>
           <div class="kicker">DSHIU-S-007 · Anexo B</div>
-          <h2 id="t-esp">Espacios confinados</h2>
+          <h2 id="t-esp">Listado de espacios confinados</h2>
           <p>Clasificación de espacios confinados: cuadro de espacios confinados presentes en UNACEM.</p>
         </div>
         <div class="actions">
@@ -481,7 +481,7 @@ ul.reqs li { margin: 4px 0; }
 (function () {
   try { document.getElementById("today").textContent = new Date().toLocaleDateString("es-PE", { weekday: "long", day: "numeric", month: "long", year: "numeric" }); } catch (e) {}
   var VIEWS = ["inicio", "comite", "clasificador", "espacios", "estandar"];
-  var TITLES = { inicio: "Sub comité de Espacios confinados UNACEM", comite: "Miembros del sub comité de Espacios confinados · UNACEM", clasificador: "Clasificador de espacios confinados · UNACEM", espacios: "Espacios confinados (Anexo B) · UNACEM", estandar: "Estándar de espacios confinados DSHIU-S-007 · UNACEM" };
+  var TITLES = { inicio: "Sub comité de Espacios confinados UNACEM", comite: "Miembros del sub comité de Espacios confinados · UNACEM", clasificador: "Clasificador de espacios confinados · UNACEM", espacios: "Listado de espacios confinados (Anexo B) · UNACEM", estandar: "Estándar de espacios confinados DSHIU-S-007 · UNACEM" };
   function show() {
     var id = (location.hash || "#inicio").slice(1);
     if (VIEWS.indexOf(id) < 0) id = "inicio";
