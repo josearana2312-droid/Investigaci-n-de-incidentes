@@ -140,12 +140,13 @@ a.box:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(26,42,55
 <footer class="foot">UNACEM · Sub Gerencia de Seguridad e Higiene Industrial</footer>
 <script>
 /* Contador de visitas: total del sitio en GoatCounter (cuenta jose-arana).
-   Se pasa start=2026-01-01 porque TOTAL.json sin fecha devuelve 0 aunque haya visitas registradas. */
+   Se pasa start=2026-01-01 porque TOTAL.json sin fecha devuelve 0 aunque haya visitas registradas.
+   GoatCounter guarda en caché esta respuesta hasta 4 horas, por eso la nota avisa que no es inmediato. */
 (function () {
   var num = document.getElementById("visitas"), note = document.getElementById("visitas-note");
   fetch("https://jose-arana.goatcounter.com/counter/TOTAL.json?start=2026-01-01")
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (d) { num.textContent = d.count; note.textContent = "Contador en línea"; })
+    .then(function (d) { num.textContent = d.count; note.textContent = "Se actualiza cada pocas horas"; })
     .catch(function () { num.textContent = "—"; note.textContent = "Contador no disponible por ahora"; });
 })();
 </script>
