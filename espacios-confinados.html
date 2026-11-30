@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sub comité de Espacios confinados UNACEM</title>
-<meta name="description" content="Sub comité de Espacios confinados: miembros y organigrama.">
+<meta name="description" content="Sub comité de Espacios confinados: miembros, clasificador, cuadro de espacios confinados (Anexo B) y estándar DSHIU-S-007.">
 <meta name="theme-color" content="#13283a">
 <link rel="icon" type="image/png" href="img/logo-unacem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -269,6 +269,15 @@ details .inner { padding: 0 20px 20px; }
 </style>
 <style>
 .quick-grid.one { grid-template-columns: minmax(0, 360px); }
+.annexb-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--line); background: #fff; padding: 18px; }
+.annexb-wrap img { display: block; width: 100%; max-width: 980px; min-width: 620px; height: auto; margin: 0 auto; }
+.ec-select { width: 100%; padding: 13px 14px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; font-weight: 600; font-size: 16px; color: var(--ink); }
+.ec-select:focus { border-color: var(--red); outline: none; }
+.answers.one { grid-template-columns: 1fr; }
+.btn-ans.alt { background: #fff; color: var(--navy); border: 2px solid var(--navy); font-size: 18px; }
+ul.reqs { margin: 10px 0 0; padding-left: 20px; font-size: 14.5px; }
+ul.reqs li { margin: 4px 0; }
+.verdict.acr { background: #b45309; border-left-color: var(--navy); }
 @media (max-width: 700px) { .quick-grid.one { grid-template-columns: 1fr; } }
 </style>
 <script data-goatcounter="https://jose-arana.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -287,6 +296,9 @@ details .inner { padding: 0 20px 20px; }
     <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
     <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/></g></symbol>
     <symbol id="i-ext" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.5h6.5V10M20.5 3.5 11 13M18 14v5.5a1 1 0 0 1-1 1H4.5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1H10"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5H6.5A1.5 1.5 0 0 0 5 6v14a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 20V6a1.5 1.5 0 0 0-1.5-1.5H15"/><rect x="9" y="2.5" width="6" height="4" rx="1"/><path d="m8.5 13.5 2.5 2.5 4.5-5"/></g></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M3 14h18M8.5 9v11"/></g></symbol>
+    <symbol id="i-gas" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a7 7 0 0 0 7-7c0-4-4-7.5-7-11.5C9 6.5 5 10 5 14a7 7 0 0 0 7 7z"/></g></symbol>
   </defs>
 </svg>
 
@@ -299,6 +311,9 @@ details .inner { padding: 0 20px 20px; }
     <nav>
       <a class="nav-item home" href="#inicio" data-view="inicio" title="Inicio"><svg><use href="#i-home"/></svg><span>Inicio</span></a>
       <a class="nav-item home" href="#comite" data-view="comite" title="Miembros del sub comité de Espacios confinados"><svg><use href="#i-team"/></svg><span>Miembros del sub comité de Espacios confinados</span></a>
+      <a class="nav-item" href="#clasificador" data-view="clasificador" title="Clasificador de espacios confinados"><svg><use href="#i-check"/></svg><span>Clasificador de espacios confinados</span></a>
+      <a class="nav-item" href="#espacios" data-view="espacios" title="Espacios confinados"><svg><use href="#i-table"/></svg><span>Espacios confinados</span></a>
+      <a class="nav-item" href="#estandar" data-view="estandar" title="Estándar de espacios confinados"><svg><use href="#i-doc"/></svg><span>Estándar de espacios confinados</span></a>
     </nav>
     <div class="sidebar-foot"><img src="img/vida-primero.png" alt="Vida Primero"></div>
   </aside>
@@ -321,11 +336,26 @@ details .inner { padding: 0 20px 20px; }
           <p class="hero-quote">“Cada acción cuenta. Yo me cuido, yo te cuido, juntos nos cuidamos.”</p>
         </div>
       </div>
-      <div class="quick-grid one">
+      <div class="quick-grid">
         <a class="quick-card" href="#comite">
           <span class="qi"><svg><use href="#i-team"/></svg></span>
           <b>Miembros del sub comité de Espacios confinados</b>
           <small>Organigrama de participantes requeridos.</small>
+        </a>
+        <a class="quick-card" href="#clasificador">
+          <span class="qi"><svg><use href="#i-check"/></svg></span>
+          <b>Clasificador de espacios confinados</b>
+          <small>Determina si un lugar es espacio confinado según el estándar DSHIU-S-007.</small>
+        </a>
+        <a class="quick-card" href="#espacios">
+          <span class="qi"><svg><use href="#i-table"/></svg></span>
+          <b>Espacios confinados</b>
+          <small>Cuadro de espacios confinados presentes en UNACEM (Anexo B).</small>
+        </a>
+        <a class="quick-card" href="#estandar">
+          <span class="qi"><svg><use href="#i-doc"/></svg></span>
+          <b>Estándar de espacios confinados</b>
+          <small>DSHIU-S-007 · Estándar para trabajos en espacios confinados.</small>
         </a>
       </div>
     </section>
@@ -348,6 +378,98 @@ details .inner { padding: 0 20px 20px; }
       </div>
     </section>
 
+    <!-- ================= CLASIFICADOR ================= -->
+    <section class="view" id="view-clasificador" aria-labelledby="t-cls">
+      <div class="page-head">
+        <div>
+          <div class="kicker">DSHIU-S-007 · Anexo B y definiciones 4.11 y 4.1</div>
+          <h2 id="t-cls">Clasificador de espacios confinados</h2>
+          <p>Responde las preguntas para saber si el lugar donde se trabajará es un espacio confinado (requiere permiso), un área con acceso restringido (requiere controles señalizados) o ninguno de los dos.</p>
+        </div>
+      </div>
+      <div class="cls-grid">
+        <div class="panel stage" id="ec-stage" aria-live="polite"></div>
+        <aside class="panel trail-card">
+          <h3>Tu recorrido</h3>
+          <p class="sub">Respuestas dadas hasta ahora.</p>
+          <ol class="trail" id="ec-trail"></ol>
+        </aside>
+      </div>
+      <div class="refs">
+        <details class="panel">
+          <summary>Límites de la atmósfera para el ingreso (numeral 5.1.5)</summary>
+          <div class="inner">
+            <div class="gloss">
+              <div><h4>Oxígeno (O₂)</h4><p>Entre 19.5% y 23.5% en aire.</p></div>
+              <div><h4>Monóxido de carbono (CO)</h4><p>25 ppm máximo.</p></div>
+              <div><h4>Límite inferior de explosividad (LEL)</h4><p>0% en aire.</p></div>
+              <div><h4>Monóxido de nitrógeno (NO)</h4><p>25 ppm máximo.</p></div>
+              <div><h4>Dióxido de nitrógeno (NO₂)</h4><p>5 ppm máximo.</p></div>
+              <div><h4>Sulfuro de hidrógeno (H₂S)</h4><p>10 ppm máximo.</p></div>
+              <div><h4>Dióxido de azufre (SO₂)</h4><p>2 ppm máximo (solo en trabajos en petróleo, carbón o buzones).</p></div>
+            </div>
+            <p class="src">Fuente: DSHIU-S-007, numeral 5.1.5 (jornada de 8 horas).</p>
+          </div>
+        </details>
+        <details class="panel">
+          <summary>Definiciones del estándar</summary>
+          <div class="inner">
+            <div class="gloss">
+              <div><h4>Espacio confinado (4.11)</h4><p>Lugar de área limitada o con accesos o salidas restringidas, donde puede existir una atmósfera peligrosa, no concebido para una ocupación continua o regular. Puede contener material que sumerja al trabajador o paredes o rampas con pendiente que generen atrapamientos o asfixias.</p></div>
+              <div><h4>Área con acceso restringido (4.1)</h4><p>Lugar que por su configuración cumple con los requisitos de un espacio confinado, pero que luego de la evaluación no necesita permiso de ingreso; sí requiere controles, señalizados al ingreso.</p></div>
+              <div><h4>Atmósfera peligrosa (4.6)</h4><p>Deficiencia o enriquecimiento de oxígeno, gases tóxicos sobre sus límites de exposición, o gases o vapores inflamables por encima del LEL.</p></div>
+            </div>
+            <p class="src">Fuente: DSHIU-S-007, sección 4 Definiciones.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ================= ESPACIOS CONFINADOS (ANEXO B) ================= -->
+    <section class="view" id="view-espacios" aria-labelledby="t-esp">
+      <div class="page-head">
+        <div>
+          <div class="kicker">DSHIU-S-007 · Anexo B</div>
+          <h2 id="t-esp">Espacios confinados</h2>
+          <p>Clasificación de espacios confinados: cuadro de espacios confinados presentes en UNACEM.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="img/anexo-b-espacios-confinados.png" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg>Ver en tamaño completo</a>
+          <a class="btn navy" href="img/anexo-b-espacios-confinados.png" download="Anexo_B_Espacios_Confinados_UNACEM.png"><svg><use href="#i-down"/></svg>Descargar</a>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="annexb-wrap"><img src="img/anexo-b-espacios-confinados.png" alt="Anexo B del estándar DSHIU-S-007: cuadro de 27 espacios confinados presentes en UNACEM, agrupados por proceso: Elaboración de crudo, Elaboración de clinker, Elaboración de cemento, Elaboración de carbón pulverizado y Sistemas auxiliares." loading="lazy"></div>
+        <p class="hint">Desliza hacia los lados para ver el cuadro completo, o ábrelo en tamaño completo.</p>
+      </div>
+    </section>
+
+    <!-- ================= ESTÁNDAR ================= -->
+    <section class="view" id="view-estandar" aria-labelledby="t-std">
+      <div class="page-head">
+        <div>
+          <div class="kicker">DSHIU-S-007 · Versión 02</div>
+          <h2 id="t-std">Estándar de espacios confinados</h2>
+          <p>Estándar para trabajos en espacios confinados.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="documentos/DSHIU-S-007_EstandarParaEspaciosConfinados.pdf" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg>Abrir en otra pestaña</a>
+          <a class="btn primary" href="documentos/DSHIU-S-007_EstandarParaEspaciosConfinados.pdf" download><svg><use href="#i-down"/></svg>Descargar PDF</a>
+        </div>
+      </div>
+      <div class="panel pdf-panel">
+        <div class="pdf-toolbar">
+          <span class="meta" id="pdf-meta">Cargando documento…</span>
+          <span class="zoom" id="zoom-box">
+            <button class="btn" id="zoom-out" type="button" aria-label="Reducir">−</button>
+            <output id="zoom-val">100%</output>
+            <button class="btn" id="zoom-in" type="button" aria-label="Ampliar">+</button>
+          </span>
+        </div>
+        <div class="pdf-pages" id="pdf-pages"><div class="pdf-msg">Cargando documento…</div></div>
+      </div>
+    </section>
+
     <footer class="site-foot">
       <span>UNACEM · Sub-comités de Seguridad y Salud en el Trabajo</span>
       <span><a href="index.html">Volver a Sub-comités</a></span>
@@ -358,8 +480,8 @@ details .inner { padding: 0 20px 20px; }
 <script>
 (function () {
   try { document.getElementById("today").textContent = new Date().toLocaleDateString("es-PE", { weekday: "long", day: "numeric", month: "long", year: "numeric" }); } catch (e) {}
-  var VIEWS = ["inicio", "comite"];
-  var TITLES = { inicio: "Sub comité de Espacios confinados UNACEM", comite: "Miembros del sub comité de Espacios confinados · UNACEM" };
+  var VIEWS = ["inicio", "comite", "clasificador", "espacios", "estandar"];
+  var TITLES = { inicio: "Sub comité de Espacios confinados UNACEM", comite: "Miembros del sub comité de Espacios confinados · UNACEM", clasificador: "Clasificador de espacios confinados · UNACEM", espacios: "Espacios confinados (Anexo B) · UNACEM", estandar: "Estándar de espacios confinados DSHIU-S-007 · UNACEM" };
   function show() {
     var id = (location.hash || "#inicio").slice(1);
     if (VIEWS.indexOf(id) < 0) id = "inicio";
@@ -370,12 +492,254 @@ details .inner { padding: 0 20px 20px; }
       if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     document.title = TITLES[id];
+    if (id === "estandar" && window.PDFV) window.PDFV.open();
     if (window.matchMedia("(max-width: 700px)").matches && location.hash) document.querySelector(".main").scrollIntoView({ block: "start" });
     else window.scrollTo(0, 0);
   }
   window.addEventListener("hashchange", show);
   show();
 })();
+</script>
+<script>
+/* ---------- Visor del PDF (PDF.js, con respaldo en iframe) ---------- */
+function makePdfViewer(o) {
+  var URL_PDF = o.url;
+  var LIB = "vendor/pdfjs/"; /* PDF.js 3.11.174 (Mozilla, Apache-2.0) */
+  var box = document.getElementById(o.pages);
+  var meta = document.getElementById(o.meta);
+  var zoomVal = document.getElementById(o.zoomVal);
+  var zoomBox = document.getElementById(o.zoomBox);
+  var gen = 0;
+  var started = false, doc = null, zoom = 1, ratio = 1.414, pages = [], io = null, lastW = 0;
+
+  function fallback() {
+    meta.textContent = "Vista del navegador";
+    box.innerHTML = '<iframe src="' + URL_PDF + '#view=FitH" title="' + o.title + '"></iframe>';
+    zoomBox.style.display = "none";
+    if (window.matchMedia("(max-width: 700px)").matches) box.style.height = "75vh";
+  }
+
+  function loadLib(cb) {
+    if (window.pdfjsLib) return cb();
+    var s = document.createElement("script");
+    s.src = LIB + "pdf.min.js";
+    s.onload = function () { cb(); };
+    s.onerror = fallback;
+    document.head.appendChild(s);
+  }
+
+  function baseWidth() {
+    var w = box.clientWidth - (window.matchMedia("(max-width: 700px)").matches ? 20 : 32);
+    return Math.max(260, Math.min(w, 900));
+  }
+
+  function layout() {
+    var w = Math.round(baseWidth() * zoom);
+    lastW = box.clientWidth;
+    pages.forEach(function (p) {
+      p.el.style.width = w + "px";
+      p.el.style.height = Math.round(w * p.ratio) + "px";
+      if (p.renderedW !== w) { p.dirty = true; }
+    });
+    zoomVal.textContent = Math.round(zoom * 100) + "%";
+    pages.forEach(function (p) { if (p.visible && p.dirty) render(p); });
+  }
+
+  function render(p) {
+    if (p.busy) { p.again = true; return; }
+    p.busy = true; p.dirty = false;
+    var w = parseInt(p.el.style.width, 10);
+    doc.getPage(p.n).then(function (page) {
+      var v1 = page.getViewport({ scale: 1 });
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var vp = page.getViewport({ scale: (w / v1.width) * dpr });
+      var c = document.createElement("canvas");
+      c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+      return page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise.then(function () {
+        var old = p.el.querySelector("canvas");
+        if (old) p.el.replaceChild(c, old); else p.el.insertBefore(c, p.el.firstChild);
+        p.renderedW = w;
+      });
+    }).catch(function () {}).then(function () {
+      p.busy = false;
+      if (p.again) { p.again = false; if (p.renderedW !== parseInt(p.el.style.width, 10)) render(p); }
+    });
+  }
+
+  function build() {
+    var my = ++gen;
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = LIB + "pdf.worker.min.js";
+    window.pdfjsLib.getDocument(URL_PDF).promise.then(function (d) {
+      if (my !== gen) { d.destroy(); throw "old"; }
+      doc = d;
+      meta.textContent = d.numPages === 1 ? "1 página" : d.numPages + " páginas";
+      return d.getPage(1);
+    }).then(function (p1) {
+      if (my !== gen) throw "old";
+
+      var v = p1.getViewport({ scale: 1 });
+      ratio = v.height / v.width;
+      box.innerHTML = "";
+      for (var i = 1; i <= doc.numPages; i++) {
+        var el = document.createElement("div");
+        el.className = "pdf-page";
+        el.setAttribute("aria-label", "Página " + i);
+        el.innerHTML = '<span class="pn">' + i + " / " + doc.numPages + "</span>";
+        box.appendChild(el);
+        pages.push({ n: i, el: el, ratio: ratio, dirty: true, visible: false });
+      }
+      var mobile = window.matchMedia("(max-width: 700px)").matches;
+      io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          var p = pages[+e.target.getAttribute("aria-label").split(" ")[1] - 1];
+          p.visible = e.isIntersecting;
+          if (p.visible && p.dirty) render(p);
+        });
+      }, { root: mobile ? null : box, rootMargin: "600px 0px" });
+      layout();
+      pages.forEach(function (p) { io.observe(p.el); });
+    }).catch(function (e) { if (e !== "old" && my === gen) fallback(); });
+  }
+
+  document.getElementById(o.zoomIn).onclick = function () { if (!doc) return; zoom = Math.min(3, Math.round((zoom + 0.25) * 100) / 100); layout(); };
+  document.getElementById(o.zoomOut).onclick = function () { if (!doc) return; zoom = Math.max(0.5, Math.round((zoom - 0.25) * 100) / 100); layout(); };
+  var rt;
+  window.addEventListener("resize", function () {
+    clearTimeout(rt);
+    rt = setTimeout(function () { if (doc && box.offsetParent && Math.abs(box.clientWidth - lastW) > 4) layout(); }, 200);
+  });
+
+  return {
+    open: function () {
+      if (started) { if (doc && Math.abs(box.clientWidth - lastW) > 4) layout(); return; }
+      started = true;
+      loadLib(build);
+    },
+    load: function (url, title) {
+      gen++;
+      if (io) { io.disconnect(); io = null; }
+      if (doc) { try { doc.destroy(); } catch (e) {} doc = null; }
+      URL_PDF = url; o.title = title || o.title;
+      pages = []; zoom = 1; zoomVal.textContent = "100%";
+      zoomBox.style.display = ""; box.style.height = "";
+      meta.textContent = "Cargando documento…";
+      box.innerHTML = '<div class="pdf-msg">Cargando documento…</div>';
+      box.scrollTop = 0;
+      started = true;
+      loadLib(build);
+    },
+    refresh: function () { if (doc && Math.abs(box.clientWidth - lastW) > 4) layout(); }
+  };
+}
+
+window.PDFV = makePdfViewer({
+  url: "documentos/DSHIU-S-007_EstandarParaEspaciosConfinados.pdf", title: "Estándar DSHIU-S-007",
+  pages: "pdf-pages", meta: "pdf-meta", zoomVal: "zoom-val", zoomBox: "zoom-box", zoomIn: "zoom-in", zoomOut: "zoom-out"
+});
+if (location.hash === "#estandar") window.PDFV.open();
+
+/* ---------- Clasificador de espacios confinados ----------
+   Criterios tomados textualmente del estándar DSHIU-S-007 v02:
+   Anexo B (cuadro de espacios confinados presentes en UNACEM), definición 4.11 (espacio confinado)
+   y definición 4.1 (área con acceso restringido). */
+(function () {
+  var ANEXO_B = [
+    ["ELABORACIÓN DE CRUDO", ["Tolvas de Materias Primas", "Molinos de Bolas", "Silos de Homogenización", "Silos de Almacenamiento", "Filtro de Mangas"]],
+    ["ELABORACIÓN DE CLINKER", ["Ciclones", "Torre de Acondicionamiento de Gases", "Aire Terciario", "Calcinador", "Horno Rotativo", "Enfriador", "G cooler", "Tanque que contiene o han contenido Combustibles Líquidos"]],
+    ["ELABORACIÓN DE CEMENTO", ["Molinos de Bolas", "Filtro de Mangas", "Silos de Almacenamiento y Homogenización", "Tolvas de Cemento", "Separadores Estáticos"]],
+    ["ELABORACIÓN DE CARBÓN PULVERIZADO", ["Tolvas de Carbón", "Molinos de Bolas", "Ciclones", "Filtro de Mangas", "Silos de Carbón", "Pre Tolvas"]],
+    ["SISTEMAS AUXILIARES", ["Túnel de Cables", "Alcantarillas", "Cisternas que contienen o han contenido Material Combustible"]]
+  ];
+  var ITEMS = []; var n = 0;
+  ANEXO_B.forEach(function (g) { g[1].forEach(function (name) { n++; ITEMS.push({ n: n, name: name, proc: g[0] }); }); });
+
+  var Q = {
+    lista: { tag: "Paso 1 · Anexo B", q: "¿El lugar figura en el cuadro de espacios confinados presentes en UNACEM?", help: "Selecciona el espacio del Anexo B. Si no aparece en la lista, elige «No figura en el cuadro»." },
+    acceso: { tag: "Paso 2 · Definición 4.11", q: "¿Es un lugar de área limitada o con accesos o salidas restringidas?", help: "Configuración física en la que es necesario usar las manos o contorsionar el cuerpo para ingresar o salir del espacio.", yes: "ocupacion", no: "R_NO" },
+    ocupacion: { tag: "Paso 3 · Definición 4.11", q: "¿El lugar está concebido o diseñado para una ocupación continua o regular de personas?", help: "Un espacio confinado no está concebido ni diseñado para que una o más personas lo ocupen de forma continua o regular.", yes: "R_NO", no: "atmosfera" },
+    atmosfera: { tag: "Paso 4 · Definición 4.11", q: "¿Puede existir una atmósfera peligrosa en su interior?", help: "Gases tóxicos, gases inflamables, deficiencia de oxígeno (menos de 19.5%) o enriquecimiento de oxígeno (más de 23.5%).", yes: "R_EC", no: "atrapa" },
+    atrapa: { tag: "Paso 5 · Definición 4.11", q: "¿Puede contener material que sumerja al trabajador o tiene paredes o rampas con pendiente que lleven a lugares más pequeños?", help: "Por ejemplo chutes o tolvas, en los que se pueden generar atrapamientos o asfixias.", yes: "R_EC", no: "evaluacion" },
+    evaluacion: { tag: "Paso 6 · Definición 4.1", q: "¿La evaluación correspondiente determinó que el lugar no necesita permiso de ingreso?", help: "El lugar cumple la configuración de un espacio confinado (pasos 2 y 3). Responde SÍ solo si personal competente lo evaluó y concluyó que basta con implementar controles señalizados al ingreso.", yes: "R_ACR", no: "R_EC" }
+  };
+  var ORDER = ["lista", "acceso", "ocupacion", "atmosfera", "atrapa", "evaluacion"];
+  var REQS = '<ul class="reqs">' +
+    '<li>Permiso de trabajo en espacios confinados DSHIU-F-013 (Anexo A), válido por un turno (5.1.6).</li>' +
+    '<li>Personal autorizado y un vigía con formación a nivel autorizado y rescate (5.1.1).</li>' +
+    '<li>Aplicar el estándar de aislamiento de energía DSHIU-S-001 antes de ingresar (5.1.9).</li>' +
+    '<li>Monitoreo de la atmósfera dentro de los límites del numeral 5.1.5.</li>' +
+    '<li>Letrero «Espacio confinado / requiere permiso para entrar» en las aberturas (5.11.1).</li></ul>';
+  var R = {
+    R_EC: { hot: true, name: "Espacio confinado", orig: "Cumple la definición 4.11 del estándar DSHIU-S-007 y requiere permiso de ingreso.", body: '<div class="def"><h4>Requisitos antes de ingresar</h4>' + REQS + '</div>' },
+    R_ACR: { hot: false, acr: true, name: "Área con acceso restringido", orig: "Cumple la definición 4.1 del estándar DSHIU-S-007.", body: '<div class="def"><h4>Qué corresponde (definición 4.1)</h4><ul class="reqs"><li>No necesita permiso de ingreso.</li><li>Sí es necesario implementar algunos controles.</li><li>Los controles deben estar señalizados al ingreso del área.</li></ul></div><div class="def"><h4>Definición 4.1</h4><p>Lugar que por su configuración cumple con los requisitos de un espacio confinado pero que, luego de la evaluación correspondiente, no necesita un permiso de ingreso, pero sí es necesario la implementación de algunos controles, los mismos que estarán señalizados al ingreso de este.</p></div><p class="note">Si las condiciones cambian (por ejemplo, aparece una atmósfera peligrosa), vuelve a clasificar el lugar.</p>' },
+    R_NO: { hot: false, name: "No cumple la definición de espacio confinado", orig: "Según la definición 4.11 del estándar DSHIU-S-007.", body: '<p class="note">Si las condiciones cambian o hay dudas, consulta al supervisor de seguridad antes de ingresar.</p>' }
+  };
+
+  var stage = document.getElementById("ec-stage");
+  var trail = document.getElementById("ec-trail");
+  var path = []; /* {k, a, label} */
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function drawTrail(cur) {
+    var h = path.map(function (p) {
+      return '<li>' + esc(Q[p.k].q) + ' <span class="chip ' + (p.a === "no" ? "n" : "y") + '">' + esc(p.label) + '</span></li>';
+    }).join("");
+    if (cur && cur.indexOf("R_") === 0) h += '<li class="current"><span class="r">' + esc(R[cur].name) + '</span></li>';
+    else if (cur) h += '<li class="current">' + esc(Q[cur].q) + '</li>';
+    trail.innerHTML = h;
+  }
+  function progress(k) {
+    var i = k.indexOf("R_") === 0 ? ORDER.length : ORDER.indexOf(k);
+    return '<div class="progress"><span class="step">' + (k.indexOf("R_") === 0 ? "Resultado" : "Pregunta " + (i + 1) + " de " + ORDER.length) + '</span><span class="bar"><i style="width:' + Math.round(i / ORDER.length * 100) + '%"></i></span></div>';
+  }
+  function navRow() {
+    return '<div class="nav-row">' + (path.length ? '<button class="btn" type="button" data-act="back">← Atrás</button>' : '') +
+      '<button class="btn" type="button" data-act="reset">Reiniciar</button></div>';
+  }
+  function render(k) {
+    drawTrail(k);
+    var h = progress(k);
+    if (k.indexOf("R_") === 0) {
+      var r = R[k], extra = "";
+      if (k === "R_EC" && path[0] && path[0].item) extra = '<p class="orig">Figura en el Anexo B: <b>N° ' + path[0].item.n + ' · ' + esc(path[0].item.name) + '</b> (' + esc(path[0].item.proc) + ').</p>';
+      h += '<p class="result-head">Clasificación</p><div class="verdict' + (r.hot ? " hot" : "") + (r.acr ? " acr" : "") + '"><div class="label">El lugar es</div><p class="name">' + esc(r.name) + '</p>' +
+        (extra || '<p class="orig">' + esc(r.orig) + '</p>') + '</div>' + r.body;
+    } else {
+      var q = Q[k];
+      h += '<span class="node-tag">' + esc(q.tag) + '</span><p class="question">' + esc(q.q) + '</p><p class="help">' + esc(q.help) + '</p>';
+      if (k === "lista") {
+        h += '<select class="ec-select" id="ec-sel" aria-label="Espacio del Anexo B"><option value="">Selecciona un espacio…</option>' +
+          ANEXO_B.map(function (g) {
+            return '<optgroup label="' + esc(g[0]) + '">' + ITEMS.filter(function (it) { return it.proc === g[0]; }).map(function (it) {
+              return '<option value="' + it.n + '">' + it.n + '. ' + esc(it.name) + '</option>';
+            }).join("") + '</optgroup>';
+          }).join("") + '</select>' +
+          '<div class="answers" style="margin-top:12px"><button class="btn-ans yes" type="button" data-act="pick">CONTINUAR</button><button class="btn-ans alt" type="button" data-act="notlisted">No figura en el cuadro</button></div>';
+      } else {
+        h += '<div class="answers"><button class="btn-ans yes" type="button" data-ans="yes">SÍ</button><button class="btn-ans no" type="button" data-ans="no">NO</button></div>';
+      }
+    }
+    h += navRow();
+    stage.innerHTML = h;
+    stage.setAttribute("data-k", k);
+  }
+  stage.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    var k = stage.getAttribute("data-k"), act = b.getAttribute("data-act"), ans = b.getAttribute("data-ans");
+    if (act === "reset") { path = []; return render("lista"); }
+    if (act === "back") { var p = path.pop(); return render(p.k); }
+    if (act === "pick") {
+      var v = +document.getElementById("ec-sel").value;
+      if (!v) { document.getElementById("ec-sel").focus(); return; }
+      var it = ITEMS[v - 1];
+      path.push({ k: "lista", a: "yes", label: "N° " + it.n, item: it });
+      return render("R_EC");
+    }
+    if (act === "notlisted") { path.push({ k: "lista", a: "no", label: "NO FIGURA" }); return render("acceso"); }
+    if (ans) { path.push({ k: k, a: ans, label: ans === "yes" ? "SÍ" : "NO" }); return render(Q[k][ans]); }
+  });
+  render("lista");
+})();
+
 </script>
 </body>
 </html>
