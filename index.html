@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sub-comités SST UNACEM</title>
-<meta name="description" content="Carátula de los sub-comités de seguridad y salud en el trabajo de UNACEM.">
+<meta name="description" content="Carátula de los sub-comités de la Sub Gerencia de Seguridad e Higiene Industrial de UNACEM.">
 <meta name="theme-color" content="#13283a">
 <link rel="icon" type="image/png" href="img/logo-unacem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,6 +44,13 @@ img { max-width: 100%; }
 .content h1 { margin: 0; font-size: clamp(38px, 6vw, 76px); font-weight: 900; letter-spacing: .04em; color: var(--navy); line-height: 1.05; }
 .content h1::after { content: ""; display: block; width: 110px; height: 6px; background: var(--red); border-radius: 6px; margin: 16px auto 0; }
 .vida { display: block; width: 230px; margin: 26px auto 34px; }
+.headrow { display: flex; align-items: center; justify-content: center; gap: 34px; margin-bottom: 34px; }
+.headrow .vida { width: 190px; margin: 0; }
+.box.wide { grid-column: span 2; min-height: 200px; }
+.box.counter { min-height: 200px; border-top-color: var(--navy); }
+.counter .num { font-size: 46px; font-weight: 900; color: var(--navy); letter-spacing: .03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.counter .lbl { font-size: 15px; font-weight: 700; }
+.counter .note { font-size: 12px; color: var(--muted); }
 
 .boxes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .box { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-height: 230px; padding: 26px 18px 22px; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow); text-decoration: none; color: var(--ink); border-top: 7px solid var(--navy); }
@@ -73,6 +80,11 @@ a.box:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(26,42,55
   .badge { top: 8px; right: 10px; }
   .box.soon { padding-top: 36px; }
   .vida { width: 180px; margin: 20px auto 24px; }
+  .headrow { flex-wrap: wrap; gap: 16px; margin-bottom: 22px; }
+  .headrow .vida { width: 140px; margin: 0; }
+  .box.wide { grid-column: auto; min-height: 0; }
+  .box.counter { min-height: 0; flex-direction: column; justify-content: center; text-align: center; padding: 20px 16px; gap: 8px; }
+  .counter .num { font-size: 38px; }
 }
 @media (min-width: 1001px) { .box > span.txt { display: flex; flex-direction: column; align-items: center; gap: 10px; } }
 @media (max-width: 700px) { .topbar { padding: 10px 16px; } .topbar b { font-size: 18px; } }
@@ -84,19 +96,19 @@ a.box:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(26,42,55
   if (["inicio", "comite", "clasificador", "procedimiento", "anexos"].indexOf(h) !== -1) location.replace("portal.html#" + h);
 })();
 </script>
+<script data-goatcounter="https://jose-arana.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <header class="topbar">
   <img src="img/logo-unacem.png" alt="UNACEM">
-  <span><b>UNACEM</b><small>Seguridad y Salud en el Trabajo</small></span>
+  <span><b>UNACEM</b><small>Sub Gerencia de Seguridad e Higiene Industrial</small></span>
 </header>
 
 <main class="stage">
   <div class="mascot"><img src="img/mascota-unacem.png" alt="Mascota de seguridad UNACEM saludando"></div>
 
   <div class="content">
-    <h1>SUB-COMITÉS</h1>
-    <img class="vida" src="img/vida-primero.png" alt="Vida Primero">
+    <div class="headrow"><h1>SUB-COMITÉS</h1><img class="vida" src="img/vida-primero.png" alt="Vida Primero"></div>
 
     <nav class="boxes" aria-label="Sub-comités">
       <a class="box" href="portal.html">
@@ -111,10 +123,30 @@ a.box:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(26,42,55
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M9 11h6M9 15h6"/></svg></span>
         <span class="txt"><b>Sub comité de Espacios confinados</b><span class="go">Ingresar →</span></span>
       </a>
+      <a class="box wide" href="lecciones-inspecciones.html">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 12.5l2 2 4-4M9 17.5h6"/></svg></span>
+        <span class="txt"><b>Lecciones aprendidas de inspecciones en contratistas</b><span class="go">Ingresar →</span></span>
+      </a>
+      <div class="box counter" aria-live="polite">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+        <span class="num" id="visitas">—</span>
+        <span class="lbl">Visitas al portal</span>
+        <span class="note" id="visitas-note">Cargando…</span>
+      </div>
     </nav>
   </div>
 </main>
 
-<footer class="foot">UNACEM · Sub-comités de Seguridad y Salud en el Trabajo</footer>
+<footer class="foot">UNACEM · Sub Gerencia de Seguridad e Higiene Industrial</footer>
+<script>
+/* Contador de visitas: total del sitio en GoatCounter (cuenta jose-arana). */
+(function () {
+  var num = document.getElementById("visitas"), note = document.getElementById("visitas-note");
+  fetch("https://jose-arana.goatcounter.com/counter/TOTAL.json")
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) { num.textContent = d.count; note.textContent = "Contador en línea"; })
+    .catch(function () { num.textContent = "—"; note.textContent = "Contador no disponible por ahora"; });
+})();
+</script>
 </body>
 </html>
