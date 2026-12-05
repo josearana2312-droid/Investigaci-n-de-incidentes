@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sub comité de Trabajos en caliente UNACEM</title>
-<meta name="description" content="Sub comité de Trabajos en caliente: miembros y organigrama.">
+<meta name="description" content="Sub comité de Trabajos en caliente: miembros, estándar DSHIU-S-005 y documentos de emergencia DSHIU-P-019 y DSHIU-P-027.">
 <meta name="theme-color" content="#13283a">
 <link rel="icon" type="image/png" href="img/logo-unacem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -268,8 +268,34 @@ details .inner { padding: 0 20px 20px; }
 }
 </style>
 <style>
-.quick-grid.one { grid-template-columns: minmax(0, 360px); }
-@media (max-width: 700px) { .quick-grid.one { grid-template-columns: 1fr; } }
+.quick-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1200px) { .quick-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .quick-grid.three { grid-template-columns: 1fr; } }
+.aud-table { width: 100%; border-collapse: collapse; }
+.aud-table thead th { background: var(--navy); color: #fff; text-align: left; font-size: 14px; font-weight: 700; padding: 11px 14px; }
+.aud-table thead th:first-child { border-radius: 10px 0 0 0; }
+.aud-table thead th:last-child { border-radius: 0 10px 0 0; width: 260px; }
+.aud-table td { border-bottom: 1px solid var(--line); padding: 11px 14px; vertical-align: middle; font-size: 15px; }
+.aud-table td.q { line-height: 1.4; }
+.aud-table td.q b { color: var(--red); margin-right: 4px; }
+.aud-table td.q .cond { display: block; color: var(--muted); font-size: 13.5px; font-style: italic; margin-top: 2px; }
+.aud-select { width: 100%; padding: 9px 10px; border: 1.5px solid var(--line); border-left: 4px solid var(--red); border-radius: 8px; background: #fff; font-size: 14.5px; font-weight: 600; color: var(--ink); }
+.aud-select:focus { border-color: var(--red); outline: none; }
+.aud-select.ok { border-left-color: #1d7a46; }
+.aud-dl { margin-bottom: 14px; border-left: 6px solid var(--red); }
+.aud-dl .qi { background: var(--red); }
+.aud-dl .ftxt { flex: 1; }
+@media (max-width: 700px) { .aud-dl { flex-wrap: wrap; } .aud-dl .btn { width: 100%; justify-content: center; } }
+.aud-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.aud-count { font-weight: 700; font-size: 14.5px; }
+.aud-count span { color: var(--muted); font-weight: 600; margin-left: 10px; }
+@media (max-width: 700px) {
+  .aud-table thead { display: none; }
+  .aud-table, .aud-table tbody, .aud-table tr, .aud-table td { display: block; width: 100%; }
+  .aud-table tr { border-bottom: 1px solid var(--line); padding: 10px 0; }
+  .aud-table td { border: 0; padding: 4px 2px; }
+}
+@media print { .sidebar, .topbar, .site-foot, .aud-bar .actions { display: none !important; } .app-shell { display: block; } }
 </style>
 <script data-goatcounter="https://jose-arana.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -286,6 +312,8 @@ details .inner { padding: 0 20px 20px; }
     <symbol id="i-bulb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21.5h4"/><path d="M12 2.5a6.5 6.5 0 0 0-3.8 11.8c.5.4.8 1 .8 1.7v.5h6V16c0-.7.3-1.3.8-1.7A6.5 6.5 0 0 0 12 2.5z"/></g></symbol>
     <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
     <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/></g></symbol>
+    <symbol id="i-siren" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 18v-5.5a5.5 5.5 0 0 1 11 0V18"/><rect x="4" y="18" width="16" height="3.5" rx="1"/><path d="M12 10v4M12 2v2M3.5 5.5 5 7M20.5 5.5 19 7M1.5 12.5h2M20.5 12.5h2"/></g></symbol>
+    <symbol id="i-audit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5H6.5A1.5 1.5 0 0 0 5 6v14a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 20V6a1.5 1.5 0 0 0-1.5-1.5H15"/><rect x="9" y="2.5" width="6" height="4" rx="1"/><path d="m8.5 11 1.5 1.5L12.5 10M8.5 16.5l1.5 1.5 2.5-2.5M14.5 11.5h2M14.5 17h2"/></g></symbol>
     <symbol id="i-ext" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.5h6.5V10M20.5 3.5 11 13M18 14v5.5a1 1 0 0 1-1 1H4.5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1H10"/></g></symbol>
   </defs>
 </svg>
@@ -299,6 +327,9 @@ details .inner { padding: 0 20px 20px; }
     <nav>
       <a class="nav-item home" href="#inicio" data-view="inicio" title="Inicio"><svg><use href="#i-home"/></svg><span>Inicio</span></a>
       <a class="nav-item home" href="#comite" data-view="comite" title="Miembros del sub comité de Trabajos en caliente"><svg><use href="#i-team"/></svg><span>Miembros del sub comité de Trabajos en caliente</span></a>
+      <a class="nav-item" href="#estandar" data-view="estandar" title="Estándar de trabajos en caliente"><svg><use href="#i-doc"/></svg><span>Estándar de trabajos en caliente</span></a>
+      <a class="nav-item" href="#emergencia" data-view="emergencia" title="Emergencia"><svg><use href="#i-siren"/></svg><span>Emergencia</span></a>
+      <a class="nav-item" href="#auditoria" data-view="auditoria" title="Auditoría"><svg><use href="#i-audit"/></svg><span>Auditoría</span></a>
     </nav>
     <div class="sidebar-foot"><img src="img/vida-primero.png" alt="Vida Primero"></div>
   </aside>
@@ -321,11 +352,26 @@ details .inner { padding: 0 20px 20px; }
           <p class="hero-quote">“Cada acción cuenta. Yo me cuido, yo te cuido, juntos nos cuidamos.”</p>
         </div>
       </div>
-      <div class="quick-grid one">
+      <div class="quick-grid">
         <a class="quick-card" href="#comite">
           <span class="qi"><svg><use href="#i-team"/></svg></span>
           <b>Miembros del sub comité de Trabajos en caliente</b>
           <small>Organigrama de participantes requeridos.</small>
+        </a>
+        <a class="quick-card" href="#estandar">
+          <span class="qi"><svg><use href="#i-doc"/></svg></span>
+          <b>Estándar de trabajos en caliente</b>
+          <small>DSHIU-S-005 · Estándar para trabajos en caliente.</small>
+        </a>
+        <a class="quick-card" href="#emergencia">
+          <span class="qi"><svg><use href="#i-siren"/></svg></span>
+          <b>Emergencia</b>
+          <small>DSHIU-P-019 y DSHIU-P-027 · Respuesta a incendio y uso de extintores.</small>
+        </a>
+        <a class="quick-card" href="#auditoria">
+          <span class="qi"><svg><use href="#i-audit"/></svg></span>
+          <b>Auditoría</b>
+          <small>Lista de verificación de 18 preguntas para trabajos en caliente.</small>
         </a>
       </div>
     </section>
@@ -348,6 +394,113 @@ details .inner { padding: 0 20px 20px; }
       </div>
     </section>
 
+    <!-- ================= ESTÁNDAR ================= -->
+    <section class="view" id="view-estandar" aria-labelledby="t-std">
+      <div class="page-head">
+        <div>
+          <div class="kicker">DSHIU-S-005 · Versión 01</div>
+          <h2 id="t-std">Estándar de trabajos en caliente</h2>
+          <p>Estándar para trabajos en caliente.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="documentos/DSHIU-S-005_EstandarDeTrabajosEnCaliente.pdf" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg>Abrir en otra pestaña</a>
+          <a class="btn primary" href="documentos/DSHIU-S-005_EstandarDeTrabajosEnCaliente.pdf" download><svg><use href="#i-down"/></svg>Descargar PDF</a>
+        </div>
+      </div>
+      <div class="panel pdf-panel">
+        <div class="pdf-toolbar">
+          <span class="meta" id="pdf-meta">Cargando documento…</span>
+          <span class="zoom" id="zoom-box">
+            <button class="btn" id="zoom-out" type="button" aria-label="Reducir">−</button>
+            <output id="zoom-val">100%</output>
+            <button class="btn" id="zoom-in" type="button" aria-label="Ampliar">+</button>
+          </span>
+        </div>
+        <div class="pdf-pages" id="pdf-pages"><div class="pdf-msg">Cargando documento…</div></div>
+      </div>
+    </section>
+
+    <!-- ================= EMERGENCIA ================= -->
+    <section class="view" id="view-emergencia" aria-labelledby="t-emg">
+      <div class="page-head">
+        <div>
+          <div class="kicker">Respuesta a emergencias</div>
+          <h2 id="t-emg">Emergencia</h2>
+          <p>Procedimientos de respuesta a emergencia por incendio. Pulsa <b>Ver</b> para abrirlos aquí mismo o descárgalos en PDF.</p>
+        </div>
+      </div>
+      <div class="lesson-viewer" id="emg-viewer" hidden>
+        <div class="lesson-head">
+          <h3 id="emg-title"></h3>
+          <div class="actions">
+            <a class="btn" id="emg-open" href="#" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg>Abrir en otra pestaña</a>
+            <a class="btn primary" id="emg-down" href="#" download><svg><use href="#i-down"/></svg>Descargar PDF</a>
+            <button class="btn" id="emg-close" type="button">Cerrar</button>
+          </div>
+        </div>
+        <div class="panel pdf-panel">
+          <div class="pdf-toolbar">
+            <span class="meta" id="emg-meta">Cargando documento…</span>
+            <span class="zoom" id="emg-zoom">
+              <button class="btn" id="emg-zoom-out" type="button" aria-label="Reducir">−</button>
+              <output id="emg-zoom-val">100%</output>
+              <button class="btn" id="emg-zoom-in" type="button" aria-label="Ampliar">+</button>
+            </span>
+          </div>
+          <div class="pdf-pages" id="emg-pages"><div class="pdf-msg">Cargando documento…</div></div>
+        </div>
+      </div>
+      <div class="annex-grid" id="emg-grid"></div>
+    </section>
+
+    <!-- ================= AUDITORÍA ================= -->
+    <section class="view" id="view-auditoria" aria-labelledby="t-aud">
+      <div class="page-head">
+        <div>
+          <div class="kicker">Verificación en campo</div>
+          <h2 id="t-aud">Auditoría</h2>
+          <p>Lista de verificación de trabajos en caliente. Selecciona una respuesta para cada pregunta.</p>
+        </div>
+      </div>
+      <a class="panel feature aud-dl" href="documentos/Check_list_auditoria_trabajos_en_caliente.pdf" download>
+        <span class="qi"><svg><use href="#i-down"/></svg></span>
+        <span class="ftxt"><b>Descarga el check list</b><small>Formato en PDF con las 18 preguntas para imprimir y llenar en campo (Sí / No / No aplica).</small></span>
+        <span class="btn primary"><svg><use href="#i-down"/></svg>Descargar PDF</span>
+      </a>
+      <div class="panel">
+        <div class="aud-bar">
+          <div class="aud-count" id="aud-count">0 de 18 respondidas</div>
+          <div class="actions">
+            <button class="btn" type="button" id="aud-print"><svg><use href="#i-down"/></svg>Imprimir / Guardar PDF</button>
+            <button class="btn" type="button" id="aud-reset">Limpiar respuestas</button>
+          </div>
+        </div>
+        <table class="aud-table">
+          <thead><tr><th>Pregunta</th><th>Responder</th></tr></thead>
+          <tbody id="aud-body">
+            <tr><td class="q"><b>1.</b>¿Los trabajadores han recibido una capacitación en el estándar de trabajos en caliente?</td><td><select class="aud-select" aria-label="Respuesta a la pregunta 1"><option value="">Por favor seleccione</option><option>Sí</option><option>No</option><option>No aplica</option></select></td></tr>
+            <tr><td class="q"><b>2.</b>¿Existe IPERC continuo? ¿Las personas conocen el trabajo a desarrollar consistente con el IPERC?</td><td><select class="aud-select" aria-label="Respuesta a la pregunta 2"><option value="">Por favor seleccione</option><option>Sí</option><option>No</option><option>No aplica</option></select></td></tr>
+            <tr><td class="q"><b>3.</b>¿Se cuenta con el permiso de trabajo en caliente?</td><td><select class="aud-select" aria-label="Respuesta a la pregunta 3"><option value="">Por favor seleccione</option><option>Sí</option><option>No</option><option>No aplica</option></select></td></tr>
+            <tr><td class="q"><b>4.</b>¿Se cuenta con el check list de los equipos a utilizar?</td><td><select class="aud-select" aria-label="Respuesta a la pregunta 4"><option value="">Por favor seleccione</option><option>Sí</option><option>No</option><option>No aplica</option></select></td></tr>
+            <tr><td class="q"><b>5.</b>¿Se han retirado los materiales con potencial de ignición de la zona de trabajo?</td><td><select class="aud-select" aria-label="Respuesta a la pregunta 5"><option value="">Por favor seleccione</option><option>Sí</option><option>No</option><option>No aplica</option></select></td></tr>
+            <tr><td class="q"><b>6.</b>¿Se han protegido los materiales con potencial de ignición que no se han podido retirar de la zona de trabajo?</td><td><select class="aud-select" aria-label="Respuesta a la pregunta 6"><option value="">Por favor seleccione</option><option>Sí</option><option>No</option><option>No aplica</option></select></td></tr>
+            <tr><td class="q"><b>7.</b>¿Se han asegurado las instalaciones que permiten el transporte de chispas?</td><td><select class="aud-select" aria-label="Respuesta a la pregunta 7"><option value="">Por favor seleccione</option><option>Sí</option><option>No</option><option>No aplica</option></select></td></tr>
+            <tr><td class="q"><b>8.</b>¿Se ha verificado que estén selladas toda abertura por donde puedan pasar chispas, escoria incandescente o pedazos de material caliente que pudieran pasar al nivel inferior?</td><td><select class="aud-select" aria-label="Respuesta a la pregunta 8"><option value="">Por favor seleccione</option><option>Sí</option><option>No</option><option>No aplica</option></select></td></tr>
+            <tr><td class="q"><b>9.</b>¿Se han colocado los equipos fuera de la zona de proyección de partículas y de forma adecuada?</td><td><select class="aud-select" aria-label="Respuesta a la pregunta 9"><option value="">Por favor seleccione</option><option>Sí</option><option>No</option><option>No aplica</option></select></td></tr>
+            <tr><td class="q"><b>10.</b>¿Se han colocado biombos a fin de evitar exponer al arco eléctrico a personal ajeno a la actividad?</td><td><select class="aud-select" aria-label="Respuesta a la pregunta 10"><option value="">Por favor seleccione</option><option>Sí</option><option>No</option><option>No aplica</option></select></td></tr>
+            <tr><td class="q"><b>11.</b>¿Está la zona de trabajo debidamente delimitada y señalizada?</td><td><select class="aud-select" aria-label="Respuesta a la pregunta 11"><option value="">Por favor seleccione</option><option>Sí</option><option>No</option><option>No aplica</option></select></td></tr>
+            <tr><td class="q"><b>12.</b>¿Todo el personal involucrado en el trabajo en caliente cuenta con los EPP adecuados?</td><td><select class="aud-select" aria-label="Respuesta a la pregunta 12"><option value="">Por favor seleccione</option><option>Sí</option><option>No</option><option>No aplica</option></select></td></tr>
+            <tr><td class="q"><b>13.</b>¿Se cuenta con un "observador de fuegos" debidamente identificado y con extintor de PQS de al menos 06kg en buen estado?</td><td><select class="aud-select" aria-label="Respuesta a la pregunta 13"><option value="">Por favor seleccione</option><option>Sí</option><option>No</option><option>No aplica</option></select></td></tr>
+            <tr><td class="q"><b>14.</b>¿Cuentan los equipos utilizados con el sistema VRD?<span class="cond">Sólo en caso de trabajos de soldadura eléctrica.</span></td><td><select class="aud-select" aria-label="Respuesta a la pregunta 14"><option value="">Por favor seleccione</option><option>Sí</option><option>No</option><option>No aplica</option></select></td></tr>
+            <tr><td class="q"><b>15.</b>¿Cuenta el equipo con válvula antiretroceso de flama?<span class="cond">Sólo en caso de trabajos de oxicorte.</span></td><td><select class="aud-select" aria-label="Respuesta a la pregunta 15"><option value="">Por favor seleccione</option><option>Sí</option><option>No</option><option>No aplica</option></select></td></tr>
+            <tr><td class="q"><b>16.</b>¿Cuentan los esmeriles con sistema de protección de hombre caído?<span class="cond">Sólo en caso de trabajos de esmerilado.</span></td><td><select class="aud-select" aria-label="Respuesta a la pregunta 16"><option value="">Por favor seleccione</option><option>Sí</option><option>No</option><option>No aplica</option></select></td></tr>
+            <tr><td class="q"><b>17.</b>¿Se cuenta con ventilación forzada en la zona de trabajo?<span class="cond">Sólo en caso de trabajos en espacios confinados.</span></td><td><select class="aud-select" aria-label="Respuesta a la pregunta 17"><option value="">Por favor seleccione</option><option>Sí</option><option>No</option><option>No aplica</option></select></td></tr>
+            <tr><td class="q"><b>18.</b>¿Es la línea de enganche de material ignífugo?<span class="cond">Sólo en caso de trabajos en altura</span></td><td><select class="aud-select" aria-label="Respuesta a la pregunta 18"><option value="">Por favor seleccione</option><option>Sí</option><option>No</option><option>No aplica</option></select></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <footer class="site-foot">
       <span>UNACEM · Sub-comités de Seguridad y Salud en el Trabajo</span>
       <span><a href="index.html">Volver a Sub-comités</a></span>
@@ -358,8 +511,8 @@ details .inner { padding: 0 20px 20px; }
 <script>
 (function () {
   try { document.getElementById("today").textContent = new Date().toLocaleDateString("es-PE", { weekday: "long", day: "numeric", month: "long", year: "numeric" }); } catch (e) {}
-  var VIEWS = ["inicio", "comite"];
-  var TITLES = { inicio: "Sub comité de Trabajos en caliente UNACEM", comite: "Miembros del sub comité de Trabajos en caliente · UNACEM" };
+  var VIEWS = ["inicio", "comite", "estandar", "emergencia", "auditoria"];
+  var TITLES = { inicio: "Sub comité de Trabajos en caliente UNACEM", comite: "Miembros del sub comité de Trabajos en caliente · UNACEM", estandar: "Estándar de trabajos en caliente DSHIU-S-005 · UNACEM", emergencia: "Emergencia · Sub comité de Trabajos en caliente · UNACEM", auditoria: "Auditoría de trabajos en caliente · UNACEM" };
   function show() {
     var id = (location.hash || "#inicio").slice(1);
     if (VIEWS.indexOf(id) < 0) id = "inicio";
@@ -370,11 +523,210 @@ details .inner { padding: 0 20px 20px; }
       if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     document.title = TITLES[id];
+    if (id === "estandar" && window.PDFV) window.PDFV.open();
+    if (id === "emergencia" && window.EMG) window.EMG.refresh();
     if (window.matchMedia("(max-width: 700px)").matches && location.hash) document.querySelector(".main").scrollIntoView({ block: "start" });
     else window.scrollTo(0, 0);
   }
   window.addEventListener("hashchange", show);
   show();
+})();
+</script>
+<script>
+/* ---------- Visor del PDF (PDF.js, con respaldo en iframe) ---------- */
+function makePdfViewer(o) {
+  var URL_PDF = o.url;
+  var LIB = "vendor/pdfjs/"; /* PDF.js 3.11.174 (Mozilla, Apache-2.0) */
+  var box = document.getElementById(o.pages);
+  var meta = document.getElementById(o.meta);
+  var zoomVal = document.getElementById(o.zoomVal);
+  var zoomBox = document.getElementById(o.zoomBox);
+  var gen = 0;
+  var started = false, doc = null, zoom = 1, ratio = 1.414, pages = [], io = null, lastW = 0;
+
+  function fallback() {
+    meta.textContent = "Vista del navegador";
+    box.innerHTML = '<iframe src="' + URL_PDF + '#view=FitH" title="' + o.title + '"></iframe>';
+    zoomBox.style.display = "none";
+    if (window.matchMedia("(max-width: 700px)").matches) box.style.height = "75vh";
+  }
+
+  function loadLib(cb) {
+    if (window.pdfjsLib) return cb();
+    var s = document.createElement("script");
+    s.src = LIB + "pdf.min.js";
+    s.onload = function () { cb(); };
+    s.onerror = fallback;
+    document.head.appendChild(s);
+  }
+
+  function baseWidth() {
+    var w = box.clientWidth - (window.matchMedia("(max-width: 700px)").matches ? 20 : 32);
+    return Math.max(260, Math.min(w, 900));
+  }
+
+  function layout() {
+    var w = Math.round(baseWidth() * zoom);
+    lastW = box.clientWidth;
+    pages.forEach(function (p) {
+      p.el.style.width = w + "px";
+      p.el.style.height = Math.round(w * p.ratio) + "px";
+      if (p.renderedW !== w) { p.dirty = true; }
+    });
+    zoomVal.textContent = Math.round(zoom * 100) + "%";
+    pages.forEach(function (p) { if (p.visible && p.dirty) render(p); });
+  }
+
+  function render(p) {
+    if (p.busy) { p.again = true; return; }
+    p.busy = true; p.dirty = false;
+    var w = parseInt(p.el.style.width, 10);
+    doc.getPage(p.n).then(function (page) {
+      var v1 = page.getViewport({ scale: 1 });
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var vp = page.getViewport({ scale: (w / v1.width) * dpr });
+      var c = document.createElement("canvas");
+      c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+      return page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise.then(function () {
+        var old = p.el.querySelector("canvas");
+        if (old) p.el.replaceChild(c, old); else p.el.insertBefore(c, p.el.firstChild);
+        p.renderedW = w;
+      });
+    }).catch(function () {}).then(function () {
+      p.busy = false;
+      if (p.again) { p.again = false; if (p.renderedW !== parseInt(p.el.style.width, 10)) render(p); }
+    });
+  }
+
+  function build() {
+    var my = ++gen;
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = LIB + "pdf.worker.min.js";
+    window.pdfjsLib.getDocument(URL_PDF).promise.then(function (d) {
+      if (my !== gen) { d.destroy(); throw "old"; }
+      doc = d;
+      meta.textContent = d.numPages === 1 ? "1 página" : d.numPages + " páginas";
+      return d.getPage(1);
+    }).then(function (p1) {
+      if (my !== gen) throw "old";
+
+      var v = p1.getViewport({ scale: 1 });
+      ratio = v.height / v.width;
+      box.innerHTML = "";
+      for (var i = 1; i <= doc.numPages; i++) {
+        var el = document.createElement("div");
+        el.className = "pdf-page";
+        el.setAttribute("aria-label", "Página " + i);
+        el.innerHTML = '<span class="pn">' + i + " / " + doc.numPages + "</span>";
+        box.appendChild(el);
+        pages.push({ n: i, el: el, ratio: ratio, dirty: true, visible: false });
+      }
+      var mobile = window.matchMedia("(max-width: 700px)").matches;
+      io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          var p = pages[+e.target.getAttribute("aria-label").split(" ")[1] - 1];
+          p.visible = e.isIntersecting;
+          if (p.visible && p.dirty) render(p);
+        });
+      }, { root: mobile ? null : box, rootMargin: "600px 0px" });
+      layout();
+      pages.forEach(function (p) { io.observe(p.el); });
+    }).catch(function (e) { if (e !== "old" && my === gen) fallback(); });
+  }
+
+  document.getElementById(o.zoomIn).onclick = function () { if (!doc) return; zoom = Math.min(3, Math.round((zoom + 0.25) * 100) / 100); layout(); };
+  document.getElementById(o.zoomOut).onclick = function () { if (!doc) return; zoom = Math.max(0.5, Math.round((zoom - 0.25) * 100) / 100); layout(); };
+  var rt;
+  window.addEventListener("resize", function () {
+    clearTimeout(rt);
+    rt = setTimeout(function () { if (doc && box.offsetParent && Math.abs(box.clientWidth - lastW) > 4) layout(); }, 200);
+  });
+
+  return {
+    open: function () {
+      if (started) { if (doc && Math.abs(box.clientWidth - lastW) > 4) layout(); return; }
+      started = true;
+      loadLib(build);
+    },
+    load: function (url, title) {
+      gen++;
+      if (io) { io.disconnect(); io = null; }
+      if (doc) { try { doc.destroy(); } catch (e) {} doc = null; }
+      URL_PDF = url; o.title = title || o.title;
+      pages = []; zoom = 1; zoomVal.textContent = "100%";
+      zoomBox.style.display = ""; box.style.height = "";
+      meta.textContent = "Cargando documento…";
+      box.innerHTML = '<div class="pdf-msg">Cargando documento…</div>';
+      box.scrollTop = 0;
+      started = true;
+      loadLib(build);
+    },
+    refresh: function () { if (doc && Math.abs(box.clientWidth - lastW) > 4) layout(); }
+  };
+}
+
+window.PDFV = makePdfViewer({
+  url: "documentos/DSHIU-S-005_EstandarDeTrabajosEnCaliente.pdf", title: "Estándar DSHIU-S-005",
+  pages: "pdf-pages", meta: "pdf-meta", zoomVal: "zoom-val", zoomBox: "zoom-box", zoomIn: "zoom-in", zoomOut: "zoom-out"
+});
+if (location.hash === "#estandar") window.PDFV.open();
+
+/* ---------- Emergencia: lista de documentos con el mismo visor (como Lecciones aprendidas) ----------
+   Código, versión, título y fecha de aprobación tomados de la carátula de cada PDF. */
+window.EMG = (function () {
+  var D = "documentos/";
+  var FILES = [
+    { code: "DSHIU-P-019", ver: "Versión 01", title: "Respuesta de emergencia por incendio en terminal portuario", date: "Aprobado: 03/11/2023", file: "DSHIU-P-019_RespuestaEmergenciaPorIncendioTP.pdf", kb: 271 },
+    { code: "DSHIU-P-027", ver: "Versión 03", title: "Uso de extintores en caso de fase inicial de incendio", date: "Aprobado: 20/03/2025", file: "DSHIU-P-027_UsoDeExtintoresEnFaseInicialDeIncendio.pdf", kb: 588 }
+  ];
+  var wrap = document.getElementById("emg-viewer");
+  var grid = document.getElementById("emg-grid");
+  var V = makePdfViewer({
+    url: "", title: "Procedimiento",
+    pages: "emg-pages", meta: "emg-meta", zoomVal: "emg-zoom-val", zoomBox: "emg-zoom", zoomIn: "emg-zoom-in", zoomOut: "emg-zoom-out"
+  });
+  function href(f) { return D + encodeURIComponent(f.file); }
+  grid.innerHTML = FILES.map(function (f, i) {
+    return '<article class="panel annex" data-i="' + i + '">' +
+      '<div class="annex-top"><span class="ftype pdf" aria-hidden="true">PDF</span>' +
+      '<div><span class="tag">' + f.code + ' · ' + f.ver + '</span><h3>' + f.title + '</h3><div class="code">' + f.date + '</div></div></div>' +
+      '<div class="row"><small>PDF · ' + f.kb + ' KB</small><span class="btns">' +
+      '<button class="btn navy" type="button" data-ver="' + i + '"><svg><use href="#i-eye"/></svg>Ver</button>' +
+      '<a class="btn primary" href="' + href(f) + '" download><svg><use href="#i-down"/></svg>Descargar</a></span></div>' +
+      '</article>';
+  }).join("");
+  function open(i) {
+    var f = FILES[i];
+    wrap.hidden = false;
+    document.getElementById("emg-title").textContent = f.code + " · " + f.title;
+    document.getElementById("emg-open").href = href(f);
+    var d = document.getElementById("emg-down"); d.href = href(f); d.setAttribute("download", f.file);
+    grid.querySelectorAll(".annex").forEach(function (a) { a.classList.toggle("on", +a.getAttribute("data-i") === i); });
+    V.load(href(f), f.code);
+    wrap.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  grid.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-ver]");
+    if (b) open(+b.getAttribute("data-ver"));
+  });
+  document.getElementById("emg-close").onclick = function () {
+    wrap.hidden = true;
+    grid.querySelectorAll(".annex").forEach(function (a) { a.classList.remove("on"); });
+  };
+  return { refresh: function () { if (!wrap.hidden) V.refresh(); } };
+})();
+
+/* ---------- Auditoría: 18 preguntas, respuestas Sí / No / No aplica (solo en esta pantalla, no se guardan) ---------- */
+(function () {
+  var sel = document.querySelectorAll("#aud-body .aud-select");
+  var out = document.getElementById("aud-count");
+  function upd() {
+    var n = 0, c = { "Sí": 0, "No": 0, "No aplica": 0 };
+    sel.forEach(function (s) { s.classList.toggle("ok", !!s.value); if (s.value) { n++; c[s.value]++; } });
+    out.innerHTML = n + " de " + sel.length + " respondidas" + (n ? '<span>Sí: ' + c["Sí"] + " · No: " + c["No"] + " · No aplica: " + c["No aplica"] + "</span>" : "");
+  }
+  sel.forEach(function (s) { s.addEventListener("change", upd); });
+  document.getElementById("aud-reset").onclick = function () { sel.forEach(function (s) { s.value = ""; }); upd(); };
+  document.getElementById("aud-print").onclick = function () { window.print(); };
 })();
 </script>
 </body>
