@@ -295,8 +295,20 @@ details .inner { padding: 0 20px 20px; }
   .aud-table tr { border-bottom: 1px solid var(--line); padding: 10px 0; }
   .aud-table td { border: 0; padding: 4px 2px; }
 }
+.aud-form { display: grid; grid-template-columns: 2fr 1fr 1.5fr; gap: 12px; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.aud-form label { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+.aud-form input { width: 100%; box-sizing: border-box; padding: 9px 10px; border: 1.5px solid var(--line); border-left: 4px solid var(--red); border-radius: 8px; background: #fff; font-size: 14.5px; font-weight: 600; color: var(--ink); font-family: inherit; }
+.aud-form input:focus { border-color: var(--red); outline: none; }
+.aud-form input.ok { border-left-color: #1d7a46; }
+.aud-form input.miss, .aud-select.miss { border-color: var(--red); background: #fff3f3; }
+.aud-msg { display: none; margin: 0 0 12px; padding: 10px 14px; border-radius: 8px; background: #fff3f3; border: 1px solid #f1b9b9; color: #9b1c1c; font-size: 14px; font-weight: 600; }
+.aud-msg.show { display: block; }
+.aud-actions-bottom { display: flex; justify-content: flex-end; margin-top: 16px; }
+@media (max-width: 700px) { .aud-form { grid-template-columns: 1fr; } .aud-actions-bottom .btn { width: 100%; justify-content: center; } }
 @media print { .sidebar, .topbar, .site-foot, .aud-bar .actions { display: none !important; } .app-shell { display: block; } }
 </style>
+<script src="vendor/jspdf/jspdf.umd.min.js"></script>
+<script src="vendor/jspdf/jspdf.plugin.autotable.min.js"></script>
 <script data-goatcounter="https://jose-arana.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -459,7 +471,7 @@ details .inner { padding: 0 20px 20px; }
         <div>
           <div class="kicker">Verificación en campo</div>
           <h2 id="t-aud">Auditoría</h2>
-          <p>Lista de verificación de trabajos en caliente. Selecciona una respuesta para cada pregunta.</p>
+          <p>Lista de verificación de trabajos en caliente. Completa el trabajo, la fecha y el supervisor a cargo, responde las 18 preguntas y descarga el resultado en PDF.</p>
         </div>
       </div>
       <a class="panel feature aud-dl" href="documentos/Check_list_auditoria_trabajos_en_caliente.pdf" download>
@@ -471,10 +483,16 @@ details .inner { padding: 0 20px 20px; }
         <div class="aud-bar">
           <div class="aud-count" id="aud-count">0 de 18 respondidas</div>
           <div class="actions">
-            <button class="btn" type="button" id="aud-print"><svg><use href="#i-down"/></svg>Imprimir / Guardar PDF</button>
+            <button class="btn primary" type="button" id="aud-pdf"><svg><use href="#i-down"/></svg>Generar PDF del resultado</button>
             <button class="btn" type="button" id="aud-reset">Limpiar respuestas</button>
           </div>
         </div>
+        <div class="aud-form">
+          <div><label for="aud-trabajo">Trabajo</label><input id="aud-trabajo" type="text" placeholder="Describe el trabajo auditado" autocomplete="off"></div>
+          <div><label for="aud-fecha">Fecha</label><input id="aud-fecha" type="date"></div>
+          <div><label for="aud-supervisor">Supervisor a cargo</label><input id="aud-supervisor" type="text" placeholder="Nombre y apellido" autocomplete="off"></div>
+        </div>
+        <div class="aud-msg" id="aud-msg" role="alert"></div>
         <table class="aud-table">
           <thead><tr><th>Pregunta</th><th>Responder</th></tr></thead>
           <tbody id="aud-body">
@@ -498,6 +516,7 @@ details .inner { padding: 0 20px 20px; }
             <tr><td class="q"><b>18.</b>¿Es la línea de enganche de material ignífugo?<span class="cond">Sólo en caso de trabajos en altura</span></td><td><select class="aud-select" aria-label="Respuesta a la pregunta 18"><option value="">Por favor seleccione</option><option>Sí</option><option>No</option><option>No aplica</option></select></td></tr>
           </tbody>
         </table>
+        <div class="aud-actions-bottom"><button class="btn primary" type="button" id="aud-pdf2"><svg><use href="#i-down"/></svg>Generar PDF del resultado</button></div>
       </div>
     </section>
 
@@ -719,14 +738,133 @@ window.EMG = (function () {
 (function () {
   var sel = document.querySelectorAll("#aud-body .aud-select");
   var out = document.getElementById("aud-count");
-  function upd() {
+  var fTrab = document.getElementById("aud-trabajo"), fFecha = document.getElementById("aud-fecha"), fSup = document.getElementById("aud-supervisor");
+  var msg = document.getElementById("aud-msg");
+  function hoy() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  fFecha.value = hoy();
+  function counts() {
     var n = 0, c = { "Sí": 0, "No": 0, "No aplica": 0 };
-    sel.forEach(function (s) { s.classList.toggle("ok", !!s.value); if (s.value) { n++; c[s.value]++; } });
-    out.innerHTML = n + " de " + sel.length + " respondidas" + (n ? '<span>Sí: ' + c["Sí"] + " · No: " + c["No"] + " · No aplica: " + c["No aplica"] + "</span>" : "");
+    sel.forEach(function (s) { if (s.value) { n++; c[s.value]++; } });
+    return { n: n, c: c };
+  }
+  function upd() {
+    var r = counts();
+    sel.forEach(function (s) { s.classList.toggle("ok", !!s.value); if (s.value) s.classList.remove("miss"); });
+    [fTrab, fFecha, fSup].forEach(function (f) { var v = !!f.value.trim(); f.classList.toggle("ok", v); if (v) f.classList.remove("miss"); });
+    out.innerHTML = r.n + " de " + sel.length + " respondidas" + (r.n ? '<span>Sí: ' + r.c["Sí"] + " · No: " + r.c["No"] + " · No aplica: " + r.c["No aplica"] + "</span>" : "");
+    if (msg.classList.contains("show")) generar(true);
   }
   sel.forEach(function (s) { s.addEventListener("change", upd); });
-  document.getElementById("aud-reset").onclick = function () { sel.forEach(function (s) { s.value = ""; }); upd(); };
-  document.getElementById("aud-print").onclick = function () { window.print(); };
+  [fTrab, fFecha, fSup].forEach(function (f) { f.addEventListener("input", upd); f.addEventListener("change", upd); });
+  document.getElementById("aud-reset").onclick = function () {
+    sel.forEach(function (s) { s.value = ""; s.classList.remove("miss"); });
+    fTrab.value = ""; fSup.value = ""; fFecha.value = hoy();
+    [fTrab, fFecha, fSup].forEach(function (f) { f.classList.remove("miss"); });
+    msg.className = "aud-msg"; upd();
+  };
+
+  function preguntas() {
+    return Array.prototype.map.call(document.querySelectorAll("#aud-body tr"), function (tr, i) {
+      var td = tr.querySelector("td.q"), cond = td.querySelector(".cond"), t = "";
+      td.childNodes.forEach(function (n) { if (n.nodeType === 3) t += n.textContent; });
+      return { n: i + 1, texto: t.trim(), cond: cond ? cond.textContent.trim() : "", resp: tr.querySelector(".aud-select").value };
+    });
+  }
+  function fechaLarga(v) { var p = v.split("-"); return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : v; }
+  function logoData(cb) {
+    var img = new Image();
+    img.onload = function () { try { var c = document.createElement("canvas"); c.width = img.naturalWidth; c.height = img.naturalHeight; c.getContext("2d").drawImage(img, 0, 0); cb(c.toDataURL("image/png"), img.naturalWidth / img.naturalHeight); } catch (e) { cb(null); } };
+    img.onerror = function () { cb(null); };
+    img.src = "img/logo-unacem.png";
+  }
+
+  function generar(silencioso) {
+    var faltan = [];
+    [[fTrab, "el trabajo"], [fFecha, "la fecha"], [fSup, "el supervisor a cargo"]].forEach(function (x) { if (!x[0].value.trim()) { x[0].classList.add("miss"); faltan.push(x[1]); } });
+    var sinResp = [];
+    sel.forEach(function (s, i) { if (!s.value) { s.classList.add("miss"); sinResp.push(i + 1); } });
+    if (sinResp.length) faltan.push(sinResp.length === 1 ? "la pregunta " + sinResp[0] : "las preguntas " + sinResp.join(", "));
+    if (silencioso === true) { if (faltan.length) msg.textContent = "Para generar el PDF falta completar: " + faltan.join("; ") + "."; else msg.className = "aud-msg"; return; }
+    if (faltan.length) {
+      msg.textContent = "Para generar el PDF falta completar: " + faltan.join("; ") + ".";
+      msg.className = "aud-msg show"; msg.scrollIntoView({ behavior: "smooth", block: "center" }); return;
+    }
+    msg.className = "aud-msg";
+    if (!window.jspdf || !window.jspdf.jsPDF) { alert("No se pudo cargar el generador de PDF."); return; }
+    logoData(function (logo, ratio) { crearPDF(logo, ratio); });
+  }
+
+  function crearPDF(logo, ratio) {
+    var J = window.jspdf.jsPDF, doc = new J({ unit: "mm", format: "a4" });
+    var W = doc.internal.pageSize.getWidth(), M = 14;
+    var NAVY = [19, 40, 58], RED = [237, 28, 36], GRAY = [95, 105, 120];
+    var trabajo = fTrab.value.trim(), fecha = fechaLarga(fFecha.value), sup = fSup.value.trim();
+    var qs = preguntas(), r = counts();
+
+    // Encabezado
+    doc.setFillColor.apply(doc, NAVY); doc.rect(0, 0, W, 24, "F");
+    doc.setFillColor.apply(doc, RED); doc.rect(0, 24, W, 1.4, "F");
+    var tx = M;
+    if (logo) { var h = 14, w = h * (ratio || 1); doc.setFillColor(255, 255, 255); doc.roundedRect(M - 1.5, 5 - 1.5, w + 3, h + 3, 1.5, 1.5, "F"); doc.addImage(logo, "PNG", M, 5, w, h); tx = M + w + 6; }
+    doc.setTextColor(255, 255, 255); doc.setFont("helvetica", "bold"); doc.setFontSize(15);
+    doc.text("Resultado de auditoría de trabajos en caliente", tx, 12);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(9.5);
+    doc.text("UNACEM · Sub comité de Trabajos en caliente · Estándar DSHIU-S-005", tx, 18);
+
+    // Datos del trabajo
+    doc.autoTable({
+      startY: 31, margin: { left: M, right: M }, theme: "grid",
+      styles: { font: "helvetica", fontSize: 10, cellPadding: 2.6, lineColor: [210, 216, 225], lineWidth: 0.2, textColor: [30, 35, 45] },
+      columnStyles: { 0: { cellWidth: 42, fontStyle: "bold", fillColor: [238, 242, 248], textColor: NAVY } },
+      body: [["Trabajo", trabajo], ["Fecha", fecha], ["Supervisor a cargo", sup]]
+    });
+
+    // Resumen de respuestas (conteo, sin puntajes)
+    var y = doc.lastAutoTable.finalY + 7;
+    doc.setFont("helvetica", "bold"); doc.setFontSize(10.5); doc.setTextColor.apply(doc, NAVY);
+    doc.text("Respuestas: " + r.n + " de " + qs.length + "   ·   Sí: " + r.c["Sí"] + "   ·   No: " + r.c["No"] + "   ·   No aplica: " + r.c["No aplica"], M, y);
+
+    // Tabla de preguntas
+    doc.autoTable({
+      startY: y + 3, margin: { left: M, right: M, bottom: 18 }, theme: "grid",
+      head: [["N.°", "Pregunta", "Respuesta"]],
+      body: qs.map(function (q) { return [q.n, q.texto + (q.cond ? "\n" + q.cond : ""), q.resp]; }),
+      styles: { font: "helvetica", fontSize: 9, cellPadding: 1.9, lineColor: [210, 216, 225], lineWidth: 0.2, textColor: [30, 35, 45], valign: "middle" },
+      headStyles: { fillColor: NAVY, textColor: [255, 255, 255], fontStyle: "bold" },
+      columnStyles: { 0: { cellWidth: 12, halign: "center", fontStyle: "bold", textColor: RED }, 2: { cellWidth: 28, halign: "center", fontStyle: "bold" } },
+      didParseCell: function (d) {
+        if (d.section !== "body" || d.column.index !== 2) return;
+        var v = d.cell.raw;
+        if (v === "Sí") { d.cell.styles.textColor = [29, 122, 70]; d.cell.styles.fillColor = [231, 245, 236]; }
+        else if (v === "No") { d.cell.styles.textColor = RED; d.cell.styles.fillColor = [253, 234, 236]; }
+        else { d.cell.styles.textColor = GRAY; d.cell.styles.fillColor = [242, 243, 245]; }
+      }
+    });
+
+    // Firma
+    y = doc.lastAutoTable.finalY + 16;
+    if (y > doc.internal.pageSize.getHeight() - 26) { doc.addPage(); y = 40; }
+    doc.setDrawColor(120, 128, 140); doc.setLineWidth(0.3); doc.line(M, y, M + 75, y);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor(30, 35, 45);
+    doc.text("Firma del supervisor a cargo", M, y + 5);
+    doc.text(sup, M, y + 10);
+
+    // Pie en todas las páginas
+    var pages = doc.getNumberOfPages(), H = doc.internal.pageSize.getHeight(), ahora = new Date();
+    var gen = ("0" + ahora.getDate()).slice(-2) + "/" + ("0" + (ahora.getMonth() + 1)).slice(-2) + "/" + ahora.getFullYear() + " " + ("0" + ahora.getHours()).slice(-2) + ":" + ("0" + ahora.getMinutes()).slice(-2);
+    for (var i = 1; i <= pages; i++) {
+      doc.setPage(i); doc.setFontSize(8); doc.setTextColor.apply(doc, GRAY); doc.setFont("helvetica", "normal");
+      doc.text("Generado desde el portal de Sub-comités SST UNACEM el " + gen, M, H - 8);
+      doc.text("Página " + i + " de " + pages, W - M, H - 8, { align: "right" });
+    }
+
+    var nombre = "Auditoria_trabajos_en_caliente_" + fFecha.value + ".pdf";
+    doc.save(nombre);
+  }
+
+  document.getElementById("aud-pdf").onclick = generar;
+  document.getElementById("aud-pdf2").onclick = generar;
+  upd();
 })();
 </script>
 </body>
