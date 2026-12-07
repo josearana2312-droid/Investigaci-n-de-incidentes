@@ -193,6 +193,16 @@ details .inner { padding: 0 20px 20px; }
 .pdf-pages iframe { width: 100%; height: 100%; border: 0; background: #fff; }
 
 /* ---------- Anexos ---------- */
+.year-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
+.year-filter .lbl { font-size: 13px; font-weight: 700; color: var(--muted); margin-right: 4px; }
+.ychip { border: 1px solid var(--line); background: #fff; color: var(--navy); font: inherit; font-size: 14px; font-weight: 700; padding: 8px 16px; border-radius: 99px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background .15s, border-color .15s, color .15s; }
+.ychip:hover { border-color: #ffc5c8; }
+.ychip .n { font-size: 12px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px; background: #e7edf3; color: var(--navy); display: inline-grid; place-items: center; }
+.ychip[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+.ychip[aria-pressed="true"] .n { background: rgba(255,255,255,.25); color: #fff; }
+.annex-grid .annex[hidden], .annex-grid[hidden], .year-empty[hidden] { display: none; }
+.year-empty { padding: 28px 22px; text-align: center; color: var(--muted); font-size: 15px; }
+.year-empty b { display: block; color: var(--navy); font-size: 17px; margin-bottom: 4px; }
 .annex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
 .annex { display: flex; flex-direction: column; gap: 10px; }
 .annex-top { display: flex; align-items: flex-start; gap: 12px; }
@@ -294,7 +304,7 @@ details .inner { padding: 0 20px 20px; }
     </a>
     <nav>
       <a class="nav-item home" href="#inicio" data-view="inicio" title="Inicio"><svg><use href="#i-home"/></svg><span>Inicio</span></a>
-      <a class="nav-item" href="#comite" data-view="comite" title="Miembros del sub comité de investigación"><svg><use href="#i-team"/></svg><span>Miembros del sub comité de investigación</span></a>
+      <a class="nav-item" href="#comite" data-view="comite" title="Miembros del sub comité de investigación de accidentes e incidentes"><svg><use href="#i-team"/></svg><span>Miembros del sub comité de investigación de accidentes e incidentes</span></a>
       <a class="nav-item" href="#clasificador" data-view="clasificador" title="Clasificador de eventos"><svg><use href="#i-flow"/></svg><span>Clasificador de eventos</span></a>
       <a class="nav-item" href="#procedimiento" data-view="procedimiento" title="Procedimiento de investigación de accidentes e incidentes"><svg><use href="#i-doc"/></svg><span>Procedimiento de investigación de accidentes e incidentes</span></a>
       <a class="nav-item" href="#anexos" data-view="anexos" title="Anexos"><svg><use href="#i-folder"/></svg><span>Anexos</span></a>
@@ -327,7 +337,7 @@ details .inner { padding: 0 20px 20px; }
       <div class="quick-grid">
         <a class="quick-card" href="#comite">
           <span class="qi"><svg><use href="#i-team"/></svg></span>
-          <b>Miembros del sub comité de investigación</b>
+          <b>Miembros del sub comité de investigación de accidentes e incidentes</b>
           <small>Organigrama de participantes requeridos.</small>
         </a>
         <a class="quick-card" href="#clasificador">
@@ -364,7 +374,7 @@ details .inner { padding: 0 20px 20px; }
       <div class="page-head">
         <div>
           <div class="kicker">Equipo de trabajo</div>
-          <h2 id="t-comite">Miembros del sub comité de investigación</h2>
+          <h2 id="t-comite">Miembros del sub comité de investigación de accidentes e incidentes</h2>
           <p>Participantes requeridos y sus roles en la investigación.</p>
         </div>
         <div class="actions">
@@ -373,7 +383,7 @@ details .inner { padding: 0 20px 20px; }
         </div>
       </div>
       <div class="panel">
-        <div class="org-wrap"><img src="img/organigrama.png" alt="Organigrama del sub comité de investigación: Sponsor Pablo Kohatsu (GGH); Líder Jesús Bernedo (SGSHI); Especialista técnico José Arana (SHIA); Miembros: Gustavo Desulovich (GGH), Jhonnatan Parraga (DMMA), José Benites (DPRA), Kenning Gutierrez (DMPRC), Carlos De La Cruz (DEPC), Hugo Moreno (SGLOG), Ruben Veliz (SIG) y Adrian Maldonado (DMEGC)." loading="lazy"></div>
+        <div class="org-wrap"><img src="img/organigrama.png" alt="Organigrama del sub comité de investigación de accidentes e incidentes: Sponsor Pablo Kohatsu (GGH); Líder Jesús Bernedo (SGSHI); Especialista técnico José Arana (SHIA); Miembros: Gustavo Desulovich (GGH), Jhonnatan Parraga (DMMA), José Benites (DPRA), Kenning Gutierrez (DMPRC), Carlos De La Cruz (DEPC), Hugo Moreno (SGLOG), Ruben Veliz (SIG) y Adrian Maldonado (DMEGC)." loading="lazy"></div>
         <p class="hint">Desliza hacia los lados para ver el organigrama completo, o ábrelo en tamaño completo.</p>
       </div>
     </section>
@@ -459,9 +469,9 @@ details .inner { padding: 0 20px 20px; }
     <section class="view" id="view-lecciones" aria-labelledby="t-lec">
       <div class="page-head">
         <div>
-          <div class="kicker">Sub comité de investigación</div>
+          <div class="kicker">Sub comité de investigación de accidentes e incidentes</div>
           <h2 id="t-lec">Lecciones aprendidas</h2>
-          <p>Lecciones aprendidas 2026. Pulsa <b>Ver</b> para abrirlas aquí mismo o descárgalas en PDF.</p>
+          <p>Elige el año para ver sus lecciones aprendidas. Pulsa <b>Ver</b> para abrirlas aquí mismo o descárgalas en PDF.</p>
         </div>
       </div>
       <div class="lesson-viewer" id="lesson-viewer" hidden>
@@ -485,7 +495,9 @@ details .inner { padding: 0 20px 20px; }
           <div class="pdf-pages" id="lesson-pages"><div class="pdf-msg">Cargando documento…</div></div>
         </div>
       </div>
+      <div class="year-filter" id="lesson-years" role="group" aria-label="Filtrar por año"><span class="lbl">Filtrar por año:</span></div>
       <div class="annex-grid" id="lesson-grid"></div>
+      <div class="panel year-empty" id="lesson-empty" hidden></div>
     </section>
 
     <footer class="site-foot">
@@ -507,7 +519,7 @@ details .inner { padding: 0 20px 20px; }
 var VIEWS = ["inicio", "comite", "clasificador", "procedimiento", "anexos", "lecciones"];
 var TITLES = {
   inicio: "Gestión de accidentes e incidentes UNACEM",
-  comite: "Miembros del sub comité de investigación · UNACEM",
+  comite: "Miembros del sub comité de investigación de accidentes e incidentes · UNACEM",
   clasificador: "Clasificador de eventos · UNACEM",
   procedimiento: "Procedimiento SGSST-P-001 · UNACEM",
   anexos: "Anexos · UNACEM",
@@ -734,10 +746,38 @@ var LEC = (function () {
     var b = e.target.closest("[data-ver]");
     if (b) open(+b.getAttribute("data-ver"));
   });
-  document.getElementById("lesson-close").onclick = function () {
+  function closeViewer() {
     wrap.hidden = true;
     grid.querySelectorAll(".annex").forEach(function (a) { a.classList.remove("on"); });
-  };
+  }
+  document.getElementById("lesson-close").onclick = closeViewer;
+
+  /* Burbujas de año (el año sale de la fecha dd/mm/aaaa). Por defecto: 2026 */
+  var YEARS = ["2026", "2027"];
+  var chips = document.getElementById("lesson-years");
+  var empty = document.getElementById("lesson-empty");
+  function yearOf(f) { return f.date.slice(-4); }
+  chips.insertAdjacentHTML("beforeend", YEARS.map(function (y) {
+    var n = FILES.filter(function (f) { return yearOf(f) === y; }).length;
+    return '<button class="ychip" type="button" data-anio="' + y + '" aria-pressed="false">' + y + '<span class="n">' + n + '</span></button>';
+  }).join(""));
+  function filterYear(y) {
+    var shown = 0;
+    chips.querySelectorAll(".ychip").forEach(function (c) { c.setAttribute("aria-pressed", c.getAttribute("data-anio") === y ? "true" : "false"); });
+    grid.querySelectorAll(".annex").forEach(function (a) {
+      var hide = yearOf(FILES[+a.getAttribute("data-i")]) !== y;
+      a.hidden = hide; if (!hide) shown++;
+    });
+    grid.hidden = shown === 0;
+    empty.hidden = shown !== 0;
+    empty.innerHTML = "<b>Aún no hay lecciones aprendidas de " + y + "</b>Las publicaremos aquí en cuanto estén disponibles.";
+    closeViewer();
+  }
+  chips.addEventListener("click", function (e) {
+    var c = e.target.closest("[data-anio]");
+    if (c) filterYear(c.getAttribute("data-anio"));
+  });
+  filterYear("2026");
   return { refresh: function () { if (!wrap.hidden) V.refresh(); } };
 })();
 
