@@ -100,6 +100,14 @@ a { color: inherit; }
 .docline b { display: block; font-size: 14.5px; line-height: 1.3; }
 .docline small { color: var(--muted); font-size: 13px; }
 
+/* ---------- Aviso: solicitud de nuevo espacio confinado ---------- */
+.req-alert { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; border: 1.5px solid var(--red); border-left-width: 6px; background: var(--red-soft); border-radius: 12px; padding: 14px 16px; margin: 0 0 16px; }
+.req-alert .req-txt { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 320px; }
+.req-alert .req-txt svg { flex: none; width: 30px; height: 30px; color: var(--red); }
+.req-alert h3 { margin: 0; font-size: 18px; line-height: 1.3; color: var(--red-ink); text-wrap: balance; }
+.req-alert .btn.primary { font-size: 15px; padding: 11px 18px; }
+@media (max-width: 700px) { .req-alert .btn.primary { width: 100%; justify-content: center; } }
+
 /* ---------- Encabezado de cada módulo ---------- */
 .page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin: 4px 0 16px; }
 .page-head .kicker { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--red); }
@@ -300,6 +308,7 @@ ul.reqs li { margin: 4px 0; }
     <symbol id="i-table" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M3 14h18M8.5 9v11"/></g></symbol>
     <symbol id="i-gas" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a7 7 0 0 0 7-7c0-4-4-7.5-7-11.5C9 6.5 5 10 5 14a7 7 0 0 0 7 7z"/></g></symbol>
     <symbol id="i-siren" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 18v-5.5a5.5 5.5 0 0 1 11 0V18"/><rect x="4" y="18" width="16" height="3.5" rx="1"/><path d="M12 10v4M12 2v2M3.5 5.5 5 7M20.5 5.5 19 7M1.5 12.5h2M20.5 12.5h2"/></g></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 2.4 17.6A2 2 0 0 0 4.1 20.6h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4.5M12 17h.01"/></g></symbol>
   </defs>
 </svg>
 
@@ -439,6 +448,10 @@ ul.reqs li { margin: 4px 0; }
           <a class="btn" href="img/anexo-b-espacios-confinados.png" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg>Ver en tamaño completo</a>
           <a class="btn navy" href="img/anexo-b-espacios-confinados.png" download="Anexo_B_Espacios_Confinados_UNACEM.png"><svg><use href="#i-down"/></svg>Descargar</a>
         </div>
+      </div>
+      <div class="req-alert" role="note">
+        <div class="req-txt"><svg aria-hidden="true"><use href="#i-warn"/></svg><h3>Si no está en la lista, envíanos una solicitud y lo analizamos</h3></div>
+        <a class="btn primary" id="btn-solicitud" href="https://docs.google.com/forms/d/e/1FAIpQLSd9SlUQCjKRVfw6bUwGUAKM5K27kcOCdOjCZx4f5rNGGtZWsQ/viewform" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg>Enviar solicitud</a>
       </div>
       <div class="panel">
         <div class="annexb-wrap"><img src="img/anexo-b-espacios-confinados.png" alt="Anexo B del estándar DSHIU-S-007: cuadro de 27 espacios confinados presentes en UNACEM, agrupados por proceso: Elaboración de crudo, Elaboración de clinker, Elaboración de cemento, Elaboración de carbón pulverizado y Sistemas auxiliares." loading="lazy"></div>
