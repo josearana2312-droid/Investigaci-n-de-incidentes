@@ -216,6 +216,14 @@ details .inner { padding: 0 20px 20px; }
 .lesson-head .actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .annex.on { outline: 2px solid var(--red); outline-offset: -2px; }
 .annex .row .btns { display: flex; gap: 8px; }
+.annex[hidden] { display: none; }
+.month-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
+.month-filter .lbl { font-size: 13px; font-weight: 700; color: var(--muted); margin-right: 4px; }
+.chip { border: 1px solid var(--line); background: #fff; color: var(--navy); font: inherit; font-size: 14px; font-weight: 700; padding: 8px 16px; border-radius: 99px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background .15s, border-color .15s, color .15s; }
+.chip:hover { border-color: #ffc5c8; }
+.chip .n { font-size: 12px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px; background: #e7edf3; color: var(--navy); display: inline-grid; place-items: center; }
+.chip[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+.chip[aria-pressed="true"] .n { background: rgba(255,255,255,.25); color: #fff; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1200px) {
@@ -313,7 +321,7 @@ details .inner { padding: 0 20px 20px; }
         <div>
           <div class="kicker">Inspecciones en contratistas</div>
           <h2 id="t-lec">Lecciones aprendidas de inspecciones en contratistas</h2>
-          <p>Lecciones aprendidas de noviembre 2026. Pulsa <b>Ver</b> para abrirlas aquí mismo o descárgalas en PDF.</p>
+          <p>Elige el mes para ver sus lecciones aprendidas. Pulsa <b>Ver</b> para abrirlas aquí mismo o descárgalas en PDF.</p>
         </div>
       </div>
       <div class="lesson-viewer" id="lesson-viewer" hidden>
@@ -337,6 +345,7 @@ details .inner { padding: 0 20px 20px; }
           <div class="pdf-pages" id="lesson-pages"><div class="pdf-msg">Cargando documento…</div></div>
         </div>
       </div>
+      <div class="month-filter" id="lesson-months" role="group" aria-label="Filtrar por mes"><span class="lbl">Filtrar por mes:</span></div>
       <div class="annex-grid" id="lesson-grid"></div>
     </section>
 
@@ -489,17 +498,23 @@ function makePdfViewer(o) {
 /* ---------- Lecciones aprendidas (mismo visor PDF.js) ---------- */
 var LEC = (function () {
   var D = "documentos/lecciones-inspecciones/";
-  /* Los PDF solo indican el mes (noviembre) y el número de lección */
+  /* Los PDF solo indican el mes y el número de lección */
   var FILES = [
     { date: "Noviembre 2026", code: "Lección aprendida 1", org: "Inspecciones en contratistas", file: "Lecciones_aprendidas_noviembre_1.pdf", kb: 1446 },
     { date: "Noviembre 2026", code: "Lección aprendida 2", org: "Inspecciones en contratistas", file: "Lecciones_aprendidas_noviembre_2.pdf", kb: 1218 },
     { date: "Noviembre 2026", code: "Lección aprendida 3", org: "Inspecciones en contratistas", file: "Lecciones_aprendidas_noviembre_3.pdf", kb: 351 },
     { date: "Noviembre 2026", code: "Lección aprendida 4", org: "Inspecciones en contratistas", file: "Lecciones_aprendidas_noviembre_4.pdf", kb: 1322 },
-    { date: "Noviembre 2026", code: "Lección aprendida 5", org: "Inspecciones en contratistas", file: "Lecciones_aprendidas_noviembre_5.pdf", kb: 1394 }
+    { date: "Noviembre 2026", code: "Lección aprendida 5", org: "Inspecciones en contratistas", file: "Lecciones_aprendidas_noviembre_5.pdf", kb: 1394 },
+    { date: "Diciembre 2026", code: "Lección aprendida 1", org: "Inspecciones en contratistas", file: "Lecciones_aprendidas_diciembre_1.pdf", kb: 1367 }
   ];
+
+  /* Burbujas de mes: por defecto se muestra el mes más reciente */
+  var MONTHS = ["Noviembre 2026", "Diciembre 2026"];
+  var current = MONTHS[MONTHS.length - 1];
 
   var wrap = document.getElementById("lesson-viewer");
   var grid = document.getElementById("lesson-grid");
+  var chips = document.getElementById("lesson-months");
   var V = makePdfViewer({
     url: "", title: "Lección aprendida",
     pages: "lesson-pages", meta: "lesson-meta", zoomVal: "lesson-zoom-val", zoomBox: "lesson-zoom", zoomIn: "lesson-zoom-in", zoomOut: "lesson-zoom-out"
@@ -514,6 +529,25 @@ var LEC = (function () {
       '<a class="btn primary" href="' + href(f) + '" download><svg><use href="#i-down"/></svg>Descargar</a></span></div>' +
       '</article>';
   }).join("");
+  chips.insertAdjacentHTML("beforeend", MONTHS.map(function (m) {
+    var n = FILES.filter(function (f) { return f.date === m; }).length;
+    return '<button class="chip" type="button" data-mes="' + m + '" aria-pressed="false">' + m + '<span class="n">' + n + '</span></button>';
+  }).join(""));
+  function closeViewer() {
+    wrap.hidden = true;
+    grid.querySelectorAll(".annex").forEach(function (a) { a.classList.remove("on"); });
+  }
+  function filter(m) {
+    current = m;
+    chips.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", c.getAttribute("data-mes") === m ? "true" : "false"); });
+    grid.querySelectorAll(".annex").forEach(function (a) { a.hidden = FILES[+a.getAttribute("data-i")].date !== m; });
+    closeViewer();
+  }
+  chips.addEventListener("click", function (e) {
+    var c = e.target.closest("[data-mes]");
+    if (c) filter(c.getAttribute("data-mes"));
+  });
+  filter(current);
   function open(i) {
     var f = FILES[i];
     wrap.hidden = false;
@@ -528,10 +562,7 @@ var LEC = (function () {
     var b = e.target.closest("[data-ver]");
     if (b) open(+b.getAttribute("data-ver"));
   });
-  document.getElementById("lesson-close").onclick = function () {
-    wrap.hidden = true;
-    grid.querySelectorAll(".annex").forEach(function (a) { a.classList.remove("on"); });
-  };
+  document.getElementById("lesson-close").onclick = closeViewer;
   return { refresh: function () { if (!wrap.hidden) V.refresh(); } };
 })();
 
