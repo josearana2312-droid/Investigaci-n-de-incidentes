@@ -100,6 +100,8 @@ a { color: inherit; }
 .docline b { display: block; font-size: 14.5px; line-height: 1.3; }
 .docline small { color: var(--muted); font-size: 13px; }
 
+.annexb-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 14px; }
+.annexb-foot .hint { margin: 0; }
 /* ---------- Aviso: solicitud de nuevo espacio confinado ---------- */
 .req-alert { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; border: 1.5px solid var(--red); border-left-width: 6px; background: var(--red-soft); border-radius: 12px; padding: 14px 16px; margin: 0 0 16px; }
 .req-alert .req-txt { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 320px; }
@@ -444,10 +446,6 @@ ul.reqs li { margin: 4px 0; }
           <h2 id="t-esp">Listado de espacios confinados</h2>
           <p>Clasificación de espacios confinados: cuadro de espacios confinados presentes en UNACEM.</p>
         </div>
-        <div class="actions">
-          <a class="btn" href="img/anexo-b-espacios-confinados.png" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg>Ver en tamaño completo</a>
-          <a class="btn navy" href="img/anexo-b-espacios-confinados.png" download="Anexo_B_Espacios_Confinados_UNACEM.png"><svg><use href="#i-down"/></svg>Descargar</a>
-        </div>
       </div>
       <div class="req-alert" role="note">
         <div class="req-txt"><svg aria-hidden="true"><use href="#i-warn"/></svg><h3>Si no está en la lista, envíanos una solicitud y lo analizamos</h3></div>
@@ -455,7 +453,10 @@ ul.reqs li { margin: 4px 0; }
       </div>
       <div class="panel">
         <div class="annexb-wrap"><img src="img/anexo-b-espacios-confinados.png" alt="Anexo B del estándar DSHIU-S-007: cuadro de 27 espacios confinados presentes en UNACEM, agrupados por proceso: Elaboración de crudo, Elaboración de clinker, Elaboración de cemento, Elaboración de carbón pulverizado y Sistemas auxiliares." loading="lazy"></div>
-        <p class="hint">Desliza hacia los lados para ver el cuadro completo, o ábrelo en tamaño completo.</p>
+        <div class="annexb-foot">
+          <a class="btn navy" href="img/anexo-b-espacios-confinados.png" download="Anexo_B_Espacios_Confinados_UNACEM.png"><svg><use href="#i-down"/></svg>Descargar</a>
+          <p class="hint">Desliza hacia los lados para ver el cuadro completo.</p>
+        </div>
       </div>
     </section>
 
