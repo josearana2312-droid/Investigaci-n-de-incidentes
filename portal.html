@@ -849,7 +849,7 @@ var LEC = (function () {
   grid.innerHTML = FILES.map(function (f, i) {
     return '<article class="panel annex" data-i="' + i + '">' +
       '<div class="annex-top"><span class="ftype pdf" aria-hidden="true">PDF</span>' +
-      '<div><span class="tag">' + f.date + '</span><h3>' + f.code + '<span class="lt ' + typeOf(f) + '">' + (typeOf(f) === "inc" ? "Incidente" : "Accidente") + '</span></h3><div class="code">' + f.org + '</div></div></div>' +
+      '<div><span class="tag">' + f.date + '</span><h3>' + f.code + '<span class="lt ' + typeOf(f) + '">' + (typeOf(f) === "inc" ? "Incidente" : "Accidente") + '</span></h3>' + (f.org ? '<div class="code">' + f.org + '</div>' : '') + '</div></div>' +
       '<div class="row"><small>PDF · ' + f.kb + ' KB</small><span class="btns">' +
       '<button class="btn navy" type="button" data-ver="' + i + '"><svg><use href="#i-eye"/></svg>Ver</button>' +
       '<a class="btn primary" href="' + href(f) + '" download><svg><use href="#i-down"/></svg>Descargar</a></span></div>' +
@@ -858,7 +858,7 @@ var LEC = (function () {
   function open(i) {
     var f = FILES[i];
     wrap.hidden = false;
-    document.getElementById("lesson-title").textContent = "Lección aprendida " + f.code + " · " + f.org + " · " + f.date;
+    document.getElementById("lesson-title").textContent = ["Lección aprendida " + f.code, f.org, f.date].filter(Boolean).join(" · ");
     document.getElementById("lesson-open").href = href(f);
     var d = document.getElementById("lesson-down"); d.href = href(f); d.setAttribute("download", f.file);
     grid.querySelectorAll(".annex").forEach(function (a) { a.classList.toggle("on", +a.getAttribute("data-i") === i); });
