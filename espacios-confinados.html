@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sub comité de Espacios confinados UNACEM</title>
-<meta name="description" content="Sub comité de Espacios confinados: miembros, clasificador, listado de espacios confinados (Anexo B), estándar DSHIU-S-007 y respuesta a emergencia DSHIU-P-005.">
+<meta name="description" content="Sub comité de Espacios confinados: miembros, clasificador, listado de espacios confinados (Anexo B), estándar DSHIU-S-007, respuesta a emergencia DSHIU-P-005, auditoría, anexos (permiso DSHIU-F-013) y Confinado COACH.">
 <meta name="theme-color" content="#13283a">
 <link rel="icon" type="image/png" href="img/logo-unacem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -343,6 +343,11 @@ ul.reqs li { margin: 4px 0; }
 .aud-legend b { color: var(--ink); }
 .quick-grid.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 @media (max-width: 1200px) { .quick-grid.five { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.quick-grid.six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1200px) { .quick-grid.six { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.home-strip.one { grid-template-columns: 1fr; }
+.btn.xls { background: #1d6f42; border-color: #1d6f42; color: #fff; }
+.btn.xls:hover { background: #155a35; border-color: #155a35; }
 @media (max-width: 700px) { .aud-table tr.grp td { padding: 8px 6px; } }
 </style>
 <script src="vendor/jspdf/jspdf.umd.min.js"></script>
@@ -386,6 +391,8 @@ ul.reqs li { margin: 4px 0; }
       <a class="nav-item" href="#estandar" data-view="estandar" title="Estándar de espacios confinados"><svg><use href="#i-doc"/></svg><span>Estándar de espacios confinados</span></a>
       <a class="nav-item" href="#emergencia" data-view="emergencia" title="Emergencia"><svg><use href="#i-siren"/></svg><span>Emergencia</span></a>
       <a class="nav-item" href="#auditoria" data-view="auditoria" title="Auditoría"><svg><use href="#i-audit"/></svg><span>Auditoría</span></a>
+      <a class="nav-item" href="#anexos" data-view="anexos" title="Anexos"><svg><use href="#i-folder"/></svg><span>Anexos</span></a>
+      <a class="nav-item" href="https://notebooklm.link.google/jMvdL0UTskgm" target="_blank" rel="noopener" title="Confinado COACH (se abre en una pestaña nueva)"><svg><use href="#i-coach"/></svg><span>Confinado COACH</span><svg class="ext-mini"><use href="#i-ext"/></svg></a>
     </nav>
     <div class="sidebar-foot"><img src="img/vida-primero.png" alt="Vida Primero"></div>
   </aside>
@@ -408,7 +415,7 @@ ul.reqs li { margin: 4px 0; }
           <p class="hero-quote">“Cada acción cuenta. Yo me cuido, yo te cuido, juntos nos cuidamos.”</p>
         </div>
       </div>
-      <div class="quick-grid five">
+      <div class="quick-grid six">
         <a class="quick-card" href="#comite">
           <span class="qi"><svg><use href="#i-team"/></svg></span>
           <b>Miembros del sub comité de Espacios confinados</b>
@@ -433,6 +440,17 @@ ul.reqs li { margin: 4px 0; }
           <span class="qi"><svg><use href="#i-audit"/></svg></span>
           <b>Auditoría</b>
           <small>Check list de auditoría en espacios confinados (22 ítems).</small>
+        </a>
+        <a class="quick-card" href="#anexos">
+          <span class="qi"><svg><use href="#i-folder"/></svg></span>
+          <b>Anexos</b>
+          <small>Permiso de trabajo en espacios confinados (DSHIU-F-013) para ver y descargar.</small>
+        </a>
+      </div>
+      <div class="home-strip one">
+        <a class="panel feature" href="https://notebooklm.link.google/jMvdL0UTskgm" target="_blank" rel="noopener">
+          <span class="qi"><svg><use href="#i-coach"/></svg></span>
+          <span class="ftxt"><b>Confinado COACH <svg class="ext-mini"><use href="#i-ext"/></svg></b><small>Agente IA para resolver consultas sobre espacios confinados.</small></span>
         </a>
       </div>
     </section>
@@ -576,6 +594,33 @@ ul.reqs li { margin: 4px 0; }
       </div>
     </section>
 
+    <!-- ================= ANEXOS ================= -->
+    <section class="view" id="view-anexos" aria-labelledby="t-anx">
+      <div class="page-head">
+        <div>
+          <div class="kicker">DSHIU-F-013 · Formato 2025</div>
+          <h2 id="t-anx">Anexos</h2>
+          <p>Permiso de trabajo en espacios confinados. Visualízalo aquí o descárgalo en PDF o en Excel (formato editable).</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="documentos/DSHIU-F-013_PermisoTrabajoEspaciosConfinados_2025.pdf" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg>Abrir en otra pestaña</a>
+          <a class="btn primary" href="documentos/DSHIU-F-013_PermisoTrabajoEspaciosConfinados_2025.pdf" download><svg><use href="#i-down"/></svg>Descargar PDF</a>
+          <a class="btn xls" href="documentos/DSHIU-F-013_PermisoTrabajoEspaciosConfinados_2025.xlsx" download><svg><use href="#i-down"/></svg>Descargar Excel</a>
+        </div>
+      </div>
+      <div class="panel pdf-panel">
+        <div class="pdf-toolbar">
+          <span class="meta" id="anx-meta">Cargando documento…</span>
+          <span class="zoom" id="anx-zoom">
+            <button class="btn" id="anx-zoom-out" type="button" aria-label="Reducir">−</button>
+            <output id="anx-zoom-val">100%</output>
+            <button class="btn" id="anx-zoom-in" type="button" aria-label="Ampliar">+</button>
+          </span>
+        </div>
+        <div class="pdf-pages" id="anx-pages"><div class="pdf-msg">Cargando documento…</div></div>
+      </div>
+    </section>
+
     <section class="view" id="view-auditoria" aria-labelledby="t-aud">
       <div class="page-head">
         <div>
@@ -656,8 +701,8 @@ ul.reqs li { margin: 4px 0; }
 <script>
 (function () {
   try { document.getElementById("today").textContent = new Date().toLocaleDateString("es-PE", { weekday: "long", day: "numeric", month: "long", year: "numeric" }); } catch (e) {}
-  var VIEWS = ["inicio", "comite", "clasificador", "espacios", "estandar", "emergencia", "auditoria"];
-  var TITLES = { inicio: "Sub comité de Espacios confinados UNACEM", comite: "Miembros del sub comité de Espacios confinados · UNACEM", clasificador: "Clasificador de espacios confinados · UNACEM", espacios: "Listado de espacios confinados (Anexo B) · UNACEM", estandar: "Estándar de espacios confinados DSHIU-S-007 · UNACEM", emergencia: "Emergencia en espacios confinados DSHIU-P-005 · UNACEM", auditoria: "Auditoría de espacios confinados · UNACEM" };
+  var VIEWS = ["inicio", "comite", "clasificador", "espacios", "estandar", "emergencia", "auditoria", "anexos"];
+  var TITLES = { inicio: "Sub comité de Espacios confinados UNACEM", comite: "Miembros del sub comité de Espacios confinados · UNACEM", clasificador: "Clasificador de espacios confinados · UNACEM", espacios: "Listado de espacios confinados (Anexo B) · UNACEM", estandar: "Estándar de espacios confinados DSHIU-S-007 · UNACEM", emergencia: "Emergencia en espacios confinados DSHIU-P-005 · UNACEM", auditoria: "Auditoría de espacios confinados · UNACEM", anexos: "Anexos · Permiso de trabajo en espacios confinados DSHIU-F-013 · UNACEM" };
   function show() {
     var id = (location.hash || "#inicio").slice(1);
     if (VIEWS.indexOf(id) < 0) id = "inicio";
@@ -670,6 +715,7 @@ ul.reqs li { margin: 4px 0; }
     document.title = TITLES[id];
     if (id === "estandar" && window.PDFV) window.PDFV.open();
     if (id === "emergencia" && window.EMGV) window.EMGV.open();
+    if (id === "anexos" && window.ANXV) window.ANXV.open();
     if (window.matchMedia("(max-width: 700px)").matches && location.hash) document.querySelector(".main").scrollIntoView({ block: "start" });
     else window.scrollTo(0, 0);
   }
@@ -819,6 +865,11 @@ window.EMGV = makePdfViewer({
   pages: "emg-pages", meta: "emg-meta", zoomVal: "emg-zoom-val", zoomBox: "emg-zoom", zoomIn: "emg-zoom-in", zoomOut: "emg-zoom-out"
 });
 if (location.hash === "#emergencia") window.EMGV.open();
+window.ANXV = makePdfViewer({
+  url: "documentos/DSHIU-F-013_PermisoTrabajoEspaciosConfinados_2025.pdf", title: "Permiso de trabajo DSHIU-F-013",
+  pages: "anx-pages", meta: "anx-meta", zoomVal: "anx-zoom-val", zoomBox: "anx-zoom", zoomIn: "anx-zoom-in", zoomOut: "anx-zoom-out"
+});
+if (location.hash === "#anexos") window.ANXV.open();
 
 /* ---------- Clasificador de espacios confinados ----------
    Criterios tomados textualmente del estándar DSHIU-S-007 v02:
