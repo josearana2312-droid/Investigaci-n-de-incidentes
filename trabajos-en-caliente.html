@@ -247,7 +247,9 @@ details .inner { padding: 0 20px 20px; }
   .topbar { position: relative; padding: 14px 16px; align-items: flex-start; }
   .topbar h1 { font-size: 18px; }
   .top-actions { font-size: 13px; text-align: right; }
-  .top-actions .icon-btn { display: none; }
+  .top-actions { flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+  .top-actions .date { flex-basis: 100%; }
+  .top-actions .icon-btn { width: 38px; height: 38px; }
   .view { padding: 14px 16px; }
   .hero { min-height: 330px; background-position: center bottom; background-size: auto 100%; }
   .hero-overlay { padding: 26px 20px; }
