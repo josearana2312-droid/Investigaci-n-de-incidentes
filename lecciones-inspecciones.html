@@ -219,6 +219,18 @@ details .inner { padding: 0 20px 20px; }
 .annex[hidden] { display: none; }
 .month-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
 .month-filter .lbl { font-size: 13px; font-weight: 700; color: var(--muted); margin-right: 4px; }
+.lesson-filters { display: grid; grid-template-columns: 170px 200px minmax(220px, 1fr); gap: 12px; align-items: end; margin-bottom: 10px; max-width: 900px; }
+.lesson-filters label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.lesson-filters select, .lesson-filters input { height: 44px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--navy); font-size: 15px; font-weight: 600; padding: 0 12px; width: 100%; }
+.lesson-filters select { appearance: none; -webkit-appearance: none; padding-right: 34px; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23152638' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; background-size: 18px; }
+.lesson-filters input { font-weight: 500; padding-left: 38px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%236b7785' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/g%3E%3C/svg%3E") no-repeat 11px center / 18px; }
+.lesson-filters select:focus, .lesson-filters input:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(237,28,36,.15); }
+.lesson-count { font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+.lesson-count b { color: var(--navy); }
+.lesson-empty { color: var(--muted); font-size: 14px; margin: 0 0 16px; padding: 18px; border: 1px dashed var(--line); border-radius: 12px; background: #fff; }
+.annex .hits { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.annex .hits li { font-size: 12px; font-weight: 700; color: #b3141b; background: #ffe9ea; border-radius: 99px; padding: 3px 10px; }
+@media (max-width: 700px) { .lesson-filters { grid-template-columns: 1fr 1fr; } .lesson-filters .q { grid-column: 1 / -1; } }
 .chip { border: 1px solid var(--line); background: #fff; color: var(--navy); font: inherit; font-size: 14px; font-weight: 700; padding: 8px 16px; border-radius: 99px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background .15s, border-color .15s, color .15s; }
 .chip:hover { border-color: #ffc5c8; }
 .chip .n { font-size: 12px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px; background: #e7edf3; color: var(--navy); display: inline-grid; place-items: center; }
@@ -323,7 +335,7 @@ details .inner { padding: 0 20px 20px; }
         <div>
           <div class="kicker">Inspecciones en contratistas</div>
           <h2 id="t-lec">Lecciones aprendidas de inspecciones en contratistas</h2>
-          <p>Elige el mes para ver sus lecciones aprendidas. Pulsa <b>Ver</b> para abrirlas aquí mismo o descárgalas en PDF.</p>
+          <p>Elige el año y el mes, o busca un tema (por ejemplo «andamio») para ver solo las buenas prácticas relacionadas. Pulsa <b>Ver</b> para abrirlas aquí mismo o descárgalas en PDF.</p>
         </div>
       </div>
       <div class="lesson-viewer" id="lesson-viewer" hidden>
@@ -347,7 +359,13 @@ details .inner { padding: 0 20px 20px; }
           <div class="pdf-pages" id="lesson-pages"><div class="pdf-msg">Cargando documento…</div></div>
         </div>
       </div>
-      <div class="month-filter" id="lesson-months" role="group" aria-label="Filtrar por mes"><span class="lbl">Filtrar por mes:</span></div>
+      <div class="lesson-filters">
+        <label>Año<select id="lesson-year"></select></label>
+        <label>Mes<select id="lesson-month"></select></label>
+        <label class="q">Buscar buena práctica<input id="lesson-q" type="search" placeholder="Ej.: andamio, capucha, IPERC…" autocomplete="off"></label>
+      </div>
+      <p class="lesson-count" id="lesson-count" aria-live="polite"></p>
+      <p class="lesson-empty" id="lesson-empty" hidden></p>
       <div class="annex-grid" id="lesson-grid"></div>
     </section>
 
@@ -500,23 +518,52 @@ function makePdfViewer(o) {
 /* ---------- Lecciones aprendidas (mismo visor PDF.js) ---------- */
 var LEC = (function () {
   var D = "documentos/lecciones-inspecciones/";
-  /* Los PDF solo indican el mes y el número de lección */
+  /* Los PDF solo indican el mes y el número de lección.
+     "temas": títulos de cada buena práctica, copiados tal cual del PDF.
+     "kw": palabras clave tomadas del texto de esas buenas prácticas (para el buscador). */
   var FILES = [
-    { date: "Noviembre 2026", code: "Lección aprendida 1", org: "Inspecciones en contratistas", file: "Lecciones_aprendidas_noviembre_1.pdf", kb: 1446 },
-    { date: "Noviembre 2026", code: "Lección aprendida 2", org: "Inspecciones en contratistas", file: "Lecciones_aprendidas_noviembre_2.pdf", kb: 1218 },
-    { date: "Noviembre 2026", code: "Lección aprendida 3", org: "Inspecciones en contratistas", file: "Lecciones_aprendidas_noviembre_3.pdf", kb: 351 },
-    { date: "Noviembre 2026", code: "Lección aprendida 4", org: "Inspecciones en contratistas", file: "Lecciones_aprendidas_noviembre_4.pdf", kb: 1322 },
-    { date: "Noviembre 2026", code: "Lección aprendida 5", org: "Inspecciones en contratistas", file: "Lecciones_aprendidas_noviembre_5.pdf", kb: 1394 },
-    { date: "Diciembre 2026", code: "Lección aprendida 1", org: "Inspecciones en contratistas", file: "Lecciones_aprendidas_diciembre_1.pdf", kb: 1367 }
+    { date: "Noviembre 2026", code: "Lección aprendida 1", org: "Inspecciones en contratistas", file: "Lecciones_aprendidas_noviembre_1.pdf", kb: 1446,
+      temas: ["Esmeril con parada hombre muerto", "Barrera rígida en desniveles", "Caretas y guantes homologados", "Andamio sin uso: tarjeta roja", "Señaliza tu zona de trabajo", "Gancho dentro de la roseta"],
+      kw: "esmeril gatillo desnivel transito cinta barrera careta facial guantes marcas homologadas unacem andamio tarjeta roja senalizacion zona de trabajo gancho retractil linea de anclaje roseta andamio" },
+    { date: "Noviembre 2026", code: "Lección aprendida 2", org: "Inspecciones en contratistas", file: "Lecciones_aprendidas_noviembre_2.pdf", kb: 1218,
+      temas: ["Andamio siempre completo", "Permiso TEA acorde al retráctil", "Controles adecuados en IPERC continuo", "Código en inspección contracaída", "Cinta antitrauma obligatoria para TEA", "Elementos de andamio en buen estado"],
+      kw: "andamio andamiero piezas supervision permiso tea trabajo en altura retractil requerimiento de claridad iperc continuo controles riesgo codigo fabricante almacen inspeccion pre uso contracaida cinta antitrauma andamio buen estado" },
+    { date: "Noviembre 2026", code: "Lección aprendida 3", org: "Inspecciones en contratistas", file: "Lecciones_aprendidas_noviembre_3.pdf", kb: 351,
+      temas: ["Tercera roseta enganche por encima del dorsal", "Chaleco de andamiero", "IPERC continuo antes de iniciar"],
+      kw: "roseta doble linea de enganche bloque retractil clase 1 punto de anclaje andamio plataforma dorsal chaleco andamiero capacitado iperc continuo documentacion inspeccion" },
+    { date: "Noviembre 2026", code: "Lección aprendida 4", org: "Inspecciones en contratistas", file: "Lecciones_aprendidas_noviembre_4.pdf", kb: 1322,
+      temas: ["Carteles de obra limpios", "Seguros activados y rodapiés instalados", "IPERC acorde a la tarea", "Manómetros legibles", "Máquina de soldar con sistema VRD", "Caballetes para soporte de estructuras", "Botas de seguridad de la empresa", "Andamio según plano modular"],
+      kw: "cartel senalizacion obra limpieza seguros plataformas rodapies iperc riesgos tarea manometro mantenimiento maquina de soldar vrd voltaje soldadura caballetes estructuras soportes andamio tuberias botas de seguridad epp andamio plano modular" },
+    { date: "Noviembre 2026", code: "Lección aprendida 5", org: "Inspecciones en contratistas", file: "Lecciones_aprendidas_noviembre_5.pdf", kb: 1394,
+      temas: ["Capucha antiflama en trabajos en caliente", "Careta de soldar sin vidrio", "Solo caretas homologadas", "Brigadista presente en planta", "Herramientas hechizas sin modificaciones", "Orden y limpieza en la zona de trabajo", "Inflamables a 11 m del trabajo en caliente", "PETS y plan de emergencia actualizados"],
+      kw: "capucha antiflama trabajo en caliente careta de soldar vidrio micas policarbonato ansi z87.1 caretas homologadas blue eagle steelpro optech brigadista permiso rescate herramientas hechizas homologacion orden limpieza punzocortantes inflamables ignifugo pets plan de emergencia proteccion" },
+    { date: "Diciembre 2026", code: "Lección aprendida 1", org: "Inspecciones en contratistas", file: "Lecciones_aprendidas_diciembre_1.pdf", kb: 1367,
+      temas: ["Capucha antiflama en trabajos en caliente", "Extensiones eléctricas operativas", "Distancia de rodamiento > 1.8 m en escaleras: también es trabajo en altura", "Hoja de seguridad SDS actualizada", "Revelador de tensión con certificado de operatividad", "Acceso libre por escalera en andamios", "Claridad real correcta en el permiso", "Orden y limpieza en la zona"],
+      kw: "capucha antiflama amoladora trabajo en caliente extension electrica cables expuestos mantenimiento escaleras caida 1.8 m trabajo en altura proteccion contracaidas hoja de seguridad sds matpel revelador de tension certificado operatividad acceso escalera andamio plano modular andamiero permiso tea claridad orden limpieza piezas de andamio tropiezo" },
+    { date: "Diciembre 2026", code: "Lección aprendida 2", org: "Inspecciones en contratistas", file: "Lecciones_aprendidas_diciembre_2.pdf", kb: 1267,
+      temas: ["Tableros eléctricos rotulados", "Cableado ordenado", "EPP en buen estado", "Trampillas y plataformas con seguro", "Plano modular actualizado", "Plataformado de andamio completo", "Lentes de oxicorte y trajes homologados", "Toldos ignífugos en trabajos en caliente"],
+      kw: "tablero electrico rotulado leyenda llaves circuitos cableado cables tropiezos epp buen estado trampilla plataforma seguro andamio inoperativo plano modular proveedor listado piezas plataformado andamio planchas homologadas traslapes lentes oxicorte trajes descartables homologados dshiu-e-004 toldo ignifugo chispas trabajo en caliente" }
   ];
 
-  /* Burbujas de mes: por defecto se muestra el mes más reciente */
-  var MONTHS = ["Noviembre 2026", "Diciembre 2026"];
-  var current = MONTHS[MONTHS.length - 1];
+  var YEARS = ["2026", "2027"];
+  var MESES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+  function yearOf(f) { return f.date.split(" ")[1]; }
+  function monthsOf(y) {
+    var ms = [];
+    FILES.forEach(function (f) { var m = f.date.split(" ")[0]; if ((!y || yearOf(f) === y) && ms.indexOf(m) < 0) ms.push(m); });
+    return ms.sort(function (a, b) { return MESES.indexOf(a) - MESES.indexOf(b); });
+  }
+  /* Sin mayúsculas ni tildes, para que «Andamio» = «andamio» y «rodapies» = «rodapiés» */
+  function norm(t) { return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+  FILES.forEach(function (f) { f.idx = norm(f.temas.join(" ") + " " + f.kw + " " + f.code + " " + f.date); });
 
   var wrap = document.getElementById("lesson-viewer");
   var grid = document.getElementById("lesson-grid");
-  var chips = document.getElementById("lesson-months");
+  var selY = document.getElementById("lesson-year");
+  var selM = document.getElementById("lesson-month");
+  var q = document.getElementById("lesson-q");
+  var count = document.getElementById("lesson-count");
+  var empty = document.getElementById("lesson-empty");
   var V = makePdfViewer({
     url: "", title: "Lección aprendida",
     pages: "lesson-pages", meta: "lesson-meta", zoomVal: "lesson-zoom-val", zoomBox: "lesson-zoom", zoomIn: "lesson-zoom-in", zoomOut: "lesson-zoom-out"
@@ -525,31 +572,69 @@ var LEC = (function () {
   grid.innerHTML = FILES.map(function (f, i) {
     return '<article class="panel annex" data-i="' + i + '">' +
       '<div class="annex-top"><span class="ftype pdf" aria-hidden="true">PDF</span>' +
-      '<div><span class="tag">' + f.date + '</span><h3>' + f.code + '</h3><div class="code">' + f.org + '</div></div></div>' +
+      '<div><span class="tag">' + f.date + '</span><h3>' + f.code + '</h3><div class="code">' + f.org + '</div>' +
+      '<ul class="hits" hidden></ul></div></div>' +
       '<div class="row"><small>PDF · ' + f.kb + ' KB</small><span class="btns">' +
       '<button class="btn navy" type="button" data-ver="' + i + '"><svg><use href="#i-eye"/></svg>Ver</button>' +
       '<a class="btn primary" href="' + href(f) + '" download><svg><use href="#i-down"/></svg>Descargar</a></span></div>' +
       '</article>';
   }).join("");
-  chips.insertAdjacentHTML("beforeend", MONTHS.map(function (m) {
-    var n = FILES.filter(function (f) { return f.date === m; }).length;
-    return '<button class="chip" type="button" data-mes="' + m + '" aria-pressed="false">' + m + '<span class="n">' + n + '</span></button>';
-  }).join(""));
+
+  /* Lista de años; el mes depende del año elegido */
+  selY.innerHTML = '<option value="">Todos los años</option>' + YEARS.map(function (y) {
+    var n = FILES.filter(function (f) { return yearOf(f) === y; }).length;
+    return '<option value="' + y + '">' + y + ' (' + n + ')</option>';
+  }).join("");
+  function fillMonths(keep) {
+    var y = selY.value, ms = monthsOf(y);
+    selM.innerHTML = '<option value="">Todos los meses</option>' + ms.map(function (m) {
+      var n = FILES.filter(function (f) { return f.date.split(" ")[0] === m && (!y || yearOf(f) === y); }).length;
+      return '<option value="' + m + '">' + m + ' (' + n + ')</option>';
+    }).join("");
+    selM.value = keep && ms.indexOf(keep) >= 0 ? keep : (ms.length ? ms[ms.length - 1] : "");
+  }
   function closeViewer() {
     wrap.hidden = true;
     grid.querySelectorAll(".annex").forEach(function (a) { a.classList.remove("on"); });
   }
-  function filter(m) {
-    current = m;
-    chips.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", c.getAttribute("data-mes") === m ? "true" : "false"); });
-    grid.querySelectorAll(".annex").forEach(function (a) { a.hidden = FILES[+a.getAttribute("data-i")].date !== m; });
+  function esc(t) { return t.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function apply() {
+    var y = selY.value, m = selM.value, words = norm(q.value).split(/\s+/).filter(Boolean), shown = 0;
+    grid.querySelectorAll(".annex").forEach(function (a) {
+      var f = FILES[+a.getAttribute("data-i")];
+      var ok = (!y || yearOf(f) === y) && (!m || f.date.split(" ")[0] === m) &&
+        words.every(function (w) { return f.idx.indexOf(w) >= 0; });
+      a.hidden = !ok;
+      var hits = a.querySelector(".hits");
+      var list = ok && words.length ? f.temas.filter(function (t) { return words.some(function (w) { return norm(t).indexOf(w) >= 0; }); }) : [];
+      if (ok && words.length && !list.length) list = ["Aparece en el detalle de la lección"];
+      hits.hidden = !list.length;
+      hits.innerHTML = list.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
+      if (ok) shown++;
+    });
+    var where = (m ? m + " " : "") + (y || (m ? "" : "todos los años"));
+    if (shown) {
+      empty.hidden = true;
+      count.hidden = false;
+      count.innerHTML = "<b>" + shown + "</b> " + (shown === 1 ? "lección aprendida" : "lecciones aprendidas") +
+        (words.length ? " con «" + esc(q.value.trim()) + "»" : "") + " · " + esc(where.trim());
+    } else {
+      count.hidden = true;
+      empty.hidden = false;
+      empty.textContent = words.length
+        ? "Sin resultados para «" + q.value.trim() + "» en " + where.trim() + ". Prueba con otra palabra" + (m || y ? " o elige «Todos los meses» / «Todos los años»." : ".")
+        : "Aún no hay lecciones aprendidas registradas para " + where.trim() + ".";
+    }
     closeViewer();
   }
-  chips.addEventListener("click", function (e) {
-    var c = e.target.closest("[data-mes]");
-    if (c) filter(c.getAttribute("data-mes"));
-  });
-  filter(current);
+  selY.addEventListener("change", function () { fillMonths(selM.value); apply(); });
+  selM.addEventListener("change", apply);
+  q.addEventListener("input", apply);
+  /* Por defecto: el año más reciente con lecciones y su último mes */
+  var withData = YEARS.filter(function (y) { return FILES.some(function (f) { return yearOf(f) === y; }); });
+  selY.value = withData[withData.length - 1] || "";
+  fillMonths();
+  apply();
   function open(i) {
     var f = FILES[i];
     wrap.hidden = false;
