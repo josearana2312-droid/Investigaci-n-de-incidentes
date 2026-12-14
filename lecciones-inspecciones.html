@@ -219,6 +219,9 @@ details .inner { padding: 0 20px 20px; }
 .annex[hidden] { display: none; }
 .month-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
 .month-filter .lbl { font-size: 13px; font-weight: 700; color: var(--muted); margin-right: 4px; }
+.month-filter[hidden] { display: none; }
+.month-filter.sub { margin-top: -6px; padding-left: 14px; border-left: 3px solid #ffc5c8; }
+.lesson-empty { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
 .chip { border: 1px solid var(--line); background: #fff; color: var(--navy); font: inherit; font-size: 14px; font-weight: 700; padding: 8px 16px; border-radius: 99px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background .15s, border-color .15s, color .15s; }
 .chip:hover { border-color: #ffc5c8; }
 .chip .n { font-size: 12px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px; background: #e7edf3; color: var(--navy); display: inline-grid; place-items: center; }
@@ -323,7 +326,7 @@ details .inner { padding: 0 20px 20px; }
         <div>
           <div class="kicker">Inspecciones en contratistas</div>
           <h2 id="t-lec">Lecciones aprendidas de inspecciones en contratistas</h2>
-          <p>Elige el mes para ver sus lecciones aprendidas. Pulsa <b>Ver</b> para abrirlas aquí mismo o descárgalas en PDF.</p>
+          <p>Elige el año y luego el mes para ver sus lecciones aprendidas. Pulsa <b>Ver</b> para abrirlas aquí mismo o descárgalas en PDF.</p>
         </div>
       </div>
       <div class="lesson-viewer" id="lesson-viewer" hidden>
@@ -347,7 +350,9 @@ details .inner { padding: 0 20px 20px; }
           <div class="pdf-pages" id="lesson-pages"><div class="pdf-msg">Cargando documento…</div></div>
         </div>
       </div>
-      <div class="month-filter" id="lesson-months" role="group" aria-label="Filtrar por mes"><span class="lbl">Filtrar por mes:</span></div>
+      <div class="month-filter" id="lesson-years" role="group" aria-label="Filtrar por año"><span class="lbl">Filtrar por año:</span></div>
+      <div class="month-filter sub" id="lesson-months" role="group" aria-label="Filtrar por mes"><span class="lbl">Filtrar por mes:</span></div>
+      <p class="lesson-empty" id="lesson-empty" hidden>Aún no hay lecciones aprendidas registradas para este año.</p>
       <div class="annex-grid" id="lesson-grid"></div>
     </section>
 
@@ -511,13 +516,24 @@ var LEC = (function () {
     { date: "Diciembre 2026", code: "Lección aprendida 2", org: "Inspecciones en contratistas", file: "Lecciones_aprendidas_diciembre_2.pdf", kb: 1267 }
   ];
 
-  /* Burbujas de mes: por defecto se muestra el mes más reciente */
-  var MONTHS = ["Noviembre 2026", "Diciembre 2026"];
-  var current = MONTHS[MONTHS.length - 1];
+  /* Burbujas de año y, dentro de cada año, burbujas de sus meses.
+     Por defecto: el año más reciente con lecciones y su último mes. */
+  var YEARS = ["2026", "2027"];
+  var MESES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+  function yearOf(f) { return f.date.split(" ")[1]; }
+  function monthsOf(y) {
+    var ms = [];
+    FILES.forEach(function (f) { if (yearOf(f) === y && ms.indexOf(f.date) < 0) ms.push(f.date); });
+    return ms.sort(function (a, b) { return MESES.indexOf(a.split(" ")[0]) - MESES.indexOf(b.split(" ")[0]); });
+  }
+  var withData = YEARS.filter(function (y) { return monthsOf(y).length; });
+  var curYear = withData[withData.length - 1] || YEARS[0];
 
   var wrap = document.getElementById("lesson-viewer");
   var grid = document.getElementById("lesson-grid");
   var chips = document.getElementById("lesson-months");
+  var ychips = document.getElementById("lesson-years");
+  var empty = document.getElementById("lesson-empty");
   var V = makePdfViewer({
     url: "", title: "Lección aprendida",
     pages: "lesson-pages", meta: "lesson-meta", zoomVal: "lesson-zoom-val", zoomBox: "lesson-zoom", zoomIn: "lesson-zoom-in", zoomOut: "lesson-zoom-out"
@@ -532,16 +548,32 @@ var LEC = (function () {
       '<a class="btn primary" href="' + href(f) + '" download><svg><use href="#i-down"/></svg>Descargar</a></span></div>' +
       '</article>';
   }).join("");
-  chips.insertAdjacentHTML("beforeend", MONTHS.map(function (m) {
-    var n = FILES.filter(function (f) { return f.date === m; }).length;
-    return '<button class="chip" type="button" data-mes="' + m + '" aria-pressed="false">' + m + '<span class="n">' + n + '</span></button>';
+  ychips.insertAdjacentHTML("beforeend", YEARS.map(function (y) {
+    var n = FILES.filter(function (f) { return yearOf(f) === y; }).length;
+    return '<button class="chip" type="button" data-anio="' + y + '" aria-pressed="false">' + y + '<span class="n">' + n + '</span></button>';
   }).join(""));
+  function drawMonths(y) {
+    chips.querySelectorAll(".chip").forEach(function (c) { c.remove(); });
+    var ms = monthsOf(y);
+    chips.hidden = !ms.length;
+    empty.hidden = !!ms.length;
+    chips.insertAdjacentHTML("beforeend", ms.map(function (m) {
+      var n = FILES.filter(function (f) { return f.date === m; }).length;
+      return '<button class="chip" type="button" data-mes="' + m + '" aria-pressed="false">' + m.split(" ")[0] + '<span class="n">' + n + '</span></button>';
+    }).join(""));
+    return ms;
+  }
+  function filterYear(y) {
+    curYear = y;
+    ychips.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", c.getAttribute("data-anio") === y ? "true" : "false"); });
+    var ms = drawMonths(y);
+    filter(ms.length ? ms[ms.length - 1] : "");
+  }
   function closeViewer() {
     wrap.hidden = true;
     grid.querySelectorAll(".annex").forEach(function (a) { a.classList.remove("on"); });
   }
   function filter(m) {
-    current = m;
     chips.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", c.getAttribute("data-mes") === m ? "true" : "false"); });
     grid.querySelectorAll(".annex").forEach(function (a) { a.hidden = FILES[+a.getAttribute("data-i")].date !== m; });
     closeViewer();
@@ -550,7 +582,11 @@ var LEC = (function () {
     var c = e.target.closest("[data-mes]");
     if (c) filter(c.getAttribute("data-mes"));
   });
-  filter(current);
+  ychips.addEventListener("click", function (e) {
+    var c = e.target.closest("[data-anio]");
+    if (c) filterYear(c.getAttribute("data-anio"));
+  });
+  filterYear(curYear);
   function open(i) {
     var f = FILES[i];
     wrap.hidden = false;
